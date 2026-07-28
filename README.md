@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# BloodBridge
+
+A Next.js web application for managing blood donation and fundraising initiatives. Features include user authentication (email, Google OAuth), role-based access (donor, volunteer, admin), a dashboard for personal profile management, donation request handling, fundraising tools, and an admin panel for user management.
+
+## Features
+
+- **Authentication**: Email/password and Google OAuth via `better-auth` with MongoDB persistence.
+- **User Management**: Profiles with blood group, district, upazila; admin panel to view and modify user roles and statuses.
+- **Donation & Fundraising**: Donation request workflow, Stripe integration for payments, total funds tracking.
+- **Responsive UI**: Built with Tailwind CSS and Heroicons, responsive navigation and layout.
+- **API Integration**: Calls backend APIs hosted at `localhost:5000` (proxied via `next.config.mjs`).
 
 ## Getting Started
 
-First, run the development server:
+1. **Prerequisites**: Node.js (>=18), npm/yarn/pnpm, MongoDB instance.
+2. **Install dependencies**: `npm install` (or `yarn` / `pnpm`).
+3. **Environment variables**: Create a `.env.local` file with:
+   ```dotenv
+   MONGODB_URI=mongodb://localhost:27017/BloodBridge
+   GOOGLE_CLIENT_ID=your_google_client_id
+   GOOGLE_CLIENT_SECRET=your_google_client_secret
+   NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
+   BETTER_AUTH_URL=http://localhost:3000
+   NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
+   VERCEL_URL=localhost
+   ```
+4. **Run development server**: `npm run dev` (or `yarn dev`, `pnpm dev`, `bun dev`). Open http://localhost:3000.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Scripts
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `npm run dev` – Start development server.
+- `npm run build` – Build production bundle.
+- `npm start` – Run production server.
+- `npm run lint` – Run ESLint.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## API Integration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The frontend proxies API calls to a backend server at `http://localhost:5000` for routes under `/api/donation-requests`, `/api/users`, and `/api/dashboard`. Ensure the backend is running.
 
-## Learn More
+## Contributing
 
-To learn more about Next.js, take a look at the following resources:
+Feel free to open issues or submit pull requests. Follow the code style and run lint/typecheck before submitting.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT © 2026 BloodBridge.
