@@ -1,10 +1,10 @@
 'use client';
 
 const STATUS_STYLES = {
-  pending: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-  inprogress: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
-  done: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-  canceled: 'bg-slate-500/10 text-slate-400 border-slate-500/20',
+  pending: 'bg-[#FAF4E8] text-[#8C6A2E] border-[#B8965A]/30',
+  inprogress: 'bg-sky-50 text-sky-800 border-sky-700/20',
+  done: 'bg-emerald-50 text-emerald-800 border-emerald-700/20',
+  canceled: 'bg-[#F3EDE2] text-[#5B5750] border-[#141619]/15',
 };
 
 const STATUS_LABELS = {

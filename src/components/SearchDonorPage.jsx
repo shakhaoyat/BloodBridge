@@ -3,39 +3,41 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Search, MapPin, Droplet, Mail, ChevronDown, UserRound, ArrowLeft } from 'lucide-react';
+import Navber from './Navber';
+import Footer from './Footer';
 
-const labelCls = 'block text-xs font-semibold text-slate-400 mb-2 ml-1 tracking-wide uppercase';
+const labelCls = 'block text-[11px] font-semibold text-[#5B5750] mb-2 tracking-[0.14em] uppercase';
 const selectCls =
-  'w-full appearance-none pl-4 pr-10 py-3 bg-white/[0.03] border border-white/[0.08] rounded-xl text-white focus:outline-none focus:border-red-500/50 focus:bg-red-500/[0.02] focus:ring-4 focus:ring-red-500/10 transition-all duration-300 cursor-pointer disabled:opacity-40';
+  'w-full appearance-none pl-4 pr-10 py-3 bg-[#FAF7F2]/60 border border-[#141619]/12 rounded-xl text-sm text-[#141619] focus:outline-none focus:border-[#6E1423] focus:bg-white focus:ring-4 focus:ring-[#6E1423]/10 transition-all duration-200 cursor-pointer disabled:opacity-40';
 
 function DonorCard({ donor }) {
   return (
-    <div className="group rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 transition-all duration-300 hover:border-red-500/30 hover:bg-white/[0.045]">
-      <div className="flex items-center gap-4 mb-4">
-        <div className="h-12 w-12 shrink-0 rounded-full overflow-hidden bg-white/[0.06] border border-white/[0.08]">
+    <div className="editorial-panel editorial-panel-hover rounded-2xl p-6">
+      <div className="mb-4 flex items-center gap-4">
+        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-[#141619]/12 bg-[#FAF7F2]">
           {donor.avatarUrl || donor.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={donor.avatarUrl || donor.image} alt={donor.name} className="h-full w-full object-cover" />
           ) : (
-            <div className="flex h-full w-full items-center justify-center text-slate-400">
+            <div className="flex h-full w-full items-center justify-center text-[#8C867C]">
               <UserRound size={20} />
             </div>
           )}
         </div>
         <div className="min-w-0">
-          <h3 className="font-semibold text-white truncate">{donor.name}</h3>
-          <div className="flex items-center gap-1.5 text-xs text-slate-500">
-            <MapPin size={11} className="text-red-400 shrink-0" />
+          <h3 className="truncate font-semibold text-[#141619]">{donor.name}</h3>
+          <div className="flex items-center gap-1.5 text-xs text-[#5B5750]">
+            <MapPin size={11} className="shrink-0 text-[#6E1423]" />
             {donor.upazila}, {donor.district}
           </div>
         </div>
-        <span className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-red-600 to-rose-500 text-xs font-bold text-white shadow-[0_0_14px_rgba(220,38,38,0.25)]">
+        <span className="font-mono ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#6E1423] text-xs font-semibold text-[#FAF7F2]">
           {donor.bloodGroup}
         </span>
       </div>
 
-      <div className="flex items-center gap-2 text-sm text-slate-400 truncate">
-        <Mail size={13} className="text-slate-500 shrink-0" />
+      <div className="flex items-center gap-2 truncate border-t border-[#141619]/[0.07] pt-3 text-sm text-[#5B5750]">
+        <Mail size={13} className="shrink-0 text-[#B8965A]" />
         <span className="truncate">{donor.email}</span>
       </div>
     </div>
@@ -130,38 +132,44 @@ export default function SearchDonorPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#070D18]">
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-red-600/10 blur-3xl" />
-        <div className="absolute bottom-0 left-1/4 h-72 w-72 rounded-full bg-rose-500/5 blur-3xl" />
-      </div>
+    <div className="min-h-screen bg-[#FAF7F2] text-[#141619]">
+      <Navber />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-12 lg:py-16">
-        <div className="mb-10 max-w-2xl">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3">Search Donors</h1>
-          <p className="text-slate-400">Find a registered blood donor or volunteer near you by blood group and location.</p>
-        <Link
+      <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="animate-reveal mb-10 flex flex-col justify-between gap-6 border-b border-[#141619]/10 pb-10 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B8965A]">
+              Donor Registry
+            </p>
+            <h1 className="font-display mt-2 text-4xl font-medium tracking-tight text-[#141619] sm:text-5xl">
+              Search Donors
+            </h1>
+            <p className="mt-3 text-base text-[#5B5750]">
+              Locate verified voluntary donors and volunteers by blood group and district.
+            </p>
+          </div>
+          <Link
             href="/"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-red-500/40 hover:bg-red-500 hover:shadow-lg hover:shadow-red-500/20"
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#141619]/15 bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#141619] transition-colors hover:border-[#6E1423] hover:text-[#6E1423]"
           >
-            <ArrowLeft size={18} />
-            Return to Home
+            <ArrowLeft size={14} />
+            Home
           </Link>
         </div>
 
         {/* Search form */}
-        <form onSubmit={handleSearch} className="mb-10 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 sm:p-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <form onSubmit={handleSearch} className="editorial-panel mb-12 rounded-3xl p-6 sm:p-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div>
               <label className={labelCls}>Blood Group</label>
               <div className="relative">
                 <select value={bloodGroup} onChange={(e) => setBloodGroup(e.target.value)} className={selectCls}>
-                  <option value="" className="bg-[#091120]">All groups</option>
+                  <option value="" className="bg-white">All groups</option>
                   {bloodGroups.map((g) => (
-                    <option key={g} value={g} className="bg-[#091120]">{g}</option>
+                    <option key={g} value={g} className="bg-white">{g}</option>
                   ))}
                 </select>
-                <Droplet size={15} className="absolute right-4 top-1/2 -translate-y-1/2 text-red-400 pointer-events-none" />
+                <Droplet size={15} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#6E1423] pointer-events-none" />
               </div>
             </div>
 
@@ -174,14 +182,14 @@ export default function SearchDonorPage() {
                   disabled={locationLoading}
                   className={selectCls}
                 >
-                  <option value="" className="bg-[#091120]">
+                  <option value="" className="bg-white">
                     {locationLoading ? 'Loading…' : 'All districts'}
                   </option>
                   {districtsInfo.map((d) => (
-                    <option key={d.id} value={d.name} className="bg-[#091120]">{d.name}</option>
+                    <option key={d.id} value={d.name} className="bg-white">{d.name}</option>
                   ))}
                 </select>
-                <ChevronDown size={15} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+                <ChevronDown size={15} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8C867C] pointer-events-none" />
               </div>
             </div>
 
@@ -194,14 +202,14 @@ export default function SearchDonorPage() {
                   disabled={!district}
                   className={selectCls}
                 >
-                  <option value="" className="bg-[#091120]">
+                  <option value="" className="bg-white">
                     {!district ? 'Select district first' : 'All upazilas'}
                   </option>
                   {filteredUpazilas.map((u) => (
-                    <option key={u.id} value={u.name} className="bg-[#091120]">{u.name}</option>
+                    <option key={u.id} value={u.name} className="bg-white">{u.name}</option>
                   ))}
                 </select>
-                <ChevronDown size={15} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+                <ChevronDown size={15} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8C867C] pointer-events-none" />
               </div>
             </div>
 
@@ -209,10 +217,10 @@ export default function SearchDonorPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-br from-red-600 to-rose-500 text-white font-semibold shadow-[0_0_14px_rgba(220,38,38,0.25)] hover:brightness-110 transition-all duration-300 disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-[#6E1423] text-[#FAF7F2] text-sm font-medium shadow-[0_4px_14px_rgba(110,20,35,0.2)] hover:bg-[#4F0D18] transition-all duration-200 disabled:opacity-50"
               >
-                <Search size={16} />
-                {loading ? 'Searching…' : 'Search'}
+                <Search size={15} />
+                {loading ? 'Searching…' : 'Search Registry'}
               </button>
             </div>
           </div>
@@ -220,36 +228,38 @@ export default function SearchDonorPage() {
 
         {/* Results — nothing shown until a search has been performed */}
         {!hasSearched ? null : loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-32 rounded-2xl border border-white/[0.06] bg-white/[0.02] animate-pulse" />
+              <div key={i} className="h-36 rounded-2xl border border-[#141619]/[0.08] bg-white animate-pulse" />
             ))}
           </div>
         ) : loadError ? (
-          <div className="rounded-2xl border border-dashed border-red-500/30 bg-red-500/[0.03] px-6 py-16 text-center">
-            <UserRound size={28} className="mx-auto mb-3 text-red-500/60" />
-            <p className="text-slate-400">
+          <div className="editorial-panel rounded-2xl border-[#6E1423]/25 px-6 py-16 text-center">
+            <UserRound size={28} className="mx-auto mb-3 text-[#6E1423]" />
+            <p className="text-sm text-[#5B5750]">
               Couldn&apos;t load donors. Check that the API server is running and reachable.
             </p>
           </div>
         ) : donors.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-white/[0.1] bg-white/[0.02] px-6 py-16 text-center">
-            <UserRound size={28} className="mx-auto mb-3 text-slate-600" />
-            <p className="text-slate-400">No donors match your search.</p>
+          <div className="editorial-panel rounded-2xl px-6 py-16 text-center">
+            <UserRound size={28} className="mx-auto mb-3 text-[#B8965A]" />
+            <p className="text-sm text-[#5B5750]">No donors match your search.</p>
           </div>
         ) : (
           <>
-            <p className="mb-4 text-sm text-slate-500">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-[#8C867C]">
               {donors.length} donor{donors.length !== 1 ? 's' : ''} found
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {donors.map((donor) => (
                 <DonorCard key={donor._id} donor={donor} />
               ))}
             </div>
           </>
         )}
-      </div>
+      </main>
+
+      <Footer />
     </div>
   );
 }

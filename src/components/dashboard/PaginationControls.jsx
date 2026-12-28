@@ -15,21 +15,21 @@ export default function PaginationControls({ page, totalPages, onPageChange }) {
         type="button"
         onClick={() => onPageChange(Math.max(1, page - 1))}
         disabled={page === 1}
-        className="rounded-lg border border-white/[0.08] bg-white/[0.03] p-2 text-slate-400 hover:text-white hover:bg-white/[0.08] disabled:opacity-30 disabled:hover:bg-white/[0.03] disabled:hover:text-slate-400 transition-colors"
+        className="rounded-full border border-[#141619]/12 bg-white p-2 text-[#5B5750] hover:border-[#6E1423] hover:text-[#6E1423] disabled:opacity-35 transition-colors"
       >
         <ChevronLeft size={16} />
       </button>
 
       {pages.map((p, i) => (
         <span key={p} className="flex items-center">
-          {i > 0 && pages[i - 1] !== p - 1 && <span className="px-1 text-slate-600">…</span>}
+          {i > 0 && pages[i - 1] !== p - 1 && <span className="px-1 text-[#8C867C]">…</span>}
           <button
             type="button"
             onClick={() => onPageChange(p)}
-            className={`min-w-[36px] rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+            className={`min-w-[36px] rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
               p === page
-                ? 'bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-[0_0_14px_rgba(220,38,38,0.3)]'
-                : 'border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08]'
+                ? 'bg-[#6E1423] text-[#FAF7F2]'
+                : 'border border-[#141619]/12 bg-white text-[#5B5750] hover:border-[#6E1423] hover:text-[#141619]'
             }`}
           >
             {p}
@@ -41,7 +41,7 @@ export default function PaginationControls({ page, totalPages, onPageChange }) {
         type="button"
         onClick={() => onPageChange(Math.min(totalPages, page + 1))}
         disabled={page === totalPages}
-        className="rounded-lg border border-white/[0.08] bg-white/[0.03] p-2 text-slate-400 hover:text-white hover:bg-white/[0.08] disabled:opacity-30 disabled:hover:bg-white/[0.03] disabled:hover:text-slate-400 transition-colors"
+        className="rounded-full border border-[#141619]/12 bg-white p-2 text-[#5B5750] hover:border-[#6E1423] hover:text-[#6E1423] disabled:opacity-35 transition-colors"
       >
         <ChevronRight size={16} />
       </button>

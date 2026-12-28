@@ -217,29 +217,36 @@ const RegisterPage = () => {
 
       // ── Shared class helpers ─────────────────────────────────────────────────
       const inputCls =
-            'w-full pl-11 pr-4 py-3 bg-white/[0.03] border border-white/[0.08] rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-red-500/50 focus:bg-red-500/[0.02] focus:ring-4 focus:ring-red-500/10 transition-all duration-300';
+            'w-full pl-11 pr-4 py-3 bg-[#FAF7F2]/60 border border-[#141619]/12 rounded-xl text-sm text-[#141619] placeholder-[#8C867C] focus:outline-none focus:border-[#6E1423] focus:bg-white focus:ring-4 focus:ring-[#6E1423]/10 transition-all duration-200';
 
       const iconCls = (field) =>
-            `absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-300 ${focusedField === field ? 'text-red-400' : 'text-slate-500'
+            `absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-200 ${focusedField === field ? 'text-[#6E1423]' : 'text-[#8C867C]'
             }`;
 
-      const labelCls = 'block text-xs font-semibold text-slate-400 mb-2 ml-1 tracking-wide uppercase';
+      const labelCls = 'block text-[11px] font-semibold text-[#5B5750] mb-2 tracking-[0.14em] uppercase';
 
       const selectCls =
-            'w-full appearance-none pl-4 pr-10 py-3 bg-white/[0.03] border border-white/[0.08] rounded-xl text-white focus:outline-none focus:border-red-500/50 focus:bg-red-500/[0.02] focus:ring-4 focus:ring-red-500/10 transition-all duration-300 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
+            'w-full appearance-none pl-4 pr-10 py-3 bg-[#FAF7F2]/60 border border-[#141619]/12 rounded-xl text-sm text-[#141619] focus:outline-none focus:border-[#6E1423] focus:bg-white focus:ring-4 focus:ring-[#6E1423]/10 transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
 
       return (
-            <div className="min-h-screen bg-[#070D18]">
-                  <div className="pointer-events-none fixed inset-0 overflow-hidden">
-                        <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-red-600/10 blur-3xl" />
-                        <div className="absolute bottom-0 left-1/4 h-72 w-72 rounded-full bg-rose-500/5 blur-3xl" />
-                  </div>
-
+            <div className="min-h-screen bg-[#FAF7F2] text-[#141619]">
                   <div className="relative mx-auto max-w-xl px-4 sm:px-6 py-12 lg:py-16">
-                        <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8">
+                        <div className="mb-8">
+                              <Link
+                                    href="/"
+                                    className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#5B5750] transition-colors hover:text-[#6E1423]"
+                              >
+                                    ← Back to Home
+                              </Link>
+                        </div>
+
+                        <div className="editorial-panel animate-reveal rounded-3xl p-7 sm:p-10">
                               <div className="mb-8">
-                                    <h2 className="text-3xl font-bold text-white mb-2 tracking-tight">Create Account</h2>
-                                    <p className="text-slate-400 text-sm">Fill in the details to register as a donor.</p>
+                                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B8965A]">
+                                          Donor Registration
+                                    </p>
+                                    <h2 className="font-display mt-1.5 text-4xl font-medium text-[#141619] tracking-tight">Create Account</h2>
+                                    <p className="text-[#5B5750] text-sm mt-1.5">Join the verified voluntary donor network.</p>
                               </div>
 
                               <form onSubmit={handleSubmit} className="space-y-5">
@@ -247,14 +254,14 @@ const RegisterPage = () => {
                                     {/* Avatar */}
                                     <div>
                                           <label className={labelCls}>
-                                                Avatar <span className="text-slate-600 font-normal normal-case">(optional)</span>
+                                                Avatar <span className="text-[#8C867C] font-normal normal-case">(optional)</span>
                                           </label>
                                           <div className="flex items-center gap-4">
-                                                <div className="relative w-16 h-16 rounded-full border-2 border-dashed border-white/20 bg-white/[0.03] flex items-center justify-center overflow-hidden group cursor-pointer hover:border-red-500/50 transition-colors">
+                                                <div className="relative w-16 h-16 rounded-full border border-dashed border-[#141619]/20 bg-[#FAF7F2] flex items-center justify-center overflow-hidden group cursor-pointer hover:border-[#6E1423] transition-colors">
                                           {avatarPreview ? (
                                                 <img src={avatarPreview} alt="Preview" className="w-full h-full object-cover" />
                                           ) : (
-                                                <ImageIcon size={24} className="text-slate-500 group-hover:text-red-400 transition-colors" />
+                                                <ImageIcon size={22} className="text-[#8C867C] group-hover:text-[#6E1423] transition-colors" />
                                           )}
                                           <input
                                                 type="file"
@@ -270,17 +277,17 @@ const RegisterPage = () => {
                                                 type="button"
                                                 onClick={() => fileInputRef.current?.click()}
                                                 disabled={avatarUploading}
-                                                className="text-xs text-red-400 hover:text-red-300 transition-colors flex items-center gap-1 disabled:opacity-50"
+                                                className="text-xs font-semibold text-[#6E1423] hover:text-[#4F0D18] transition-colors flex items-center gap-1.5 disabled:opacity-50"
                                           >
                                                 <Upload size={14} />
                                                 {avatarUploading ? 'Uploading…' : 'Choose Image'}
                                           </button>
-                                          <p className="text-[10px] text-slate-500 mt-1">JPG, PNG · up to 5 MB</p>
+                                          <p className="text-[11px] text-[#8C867C] mt-1">JPG, PNG · up to 5 MB</p>
                                           {avatarUploading && (
-                                                <p className="text-[10px] text-amber-400 mt-1 animate-pulse">Uploading avatar…</p>
+                                                <p className="text-[11px] text-[#B8965A] mt-1 animate-pulse">Uploading avatar…</p>
                                           )}
                                           {!avatarUploading && formData.avatarUrl && (
-                                                <p className="text-[10px] text-green-400 mt-1">✓ Avatar uploaded</p>
+                                                <p className="text-[11px] text-emerald-700 mt-1">✓ Avatar uploaded</p>
                                           )}
                                     </div>
                               </div>
@@ -338,12 +345,12 @@ const RegisterPage = () => {
                                                 onChange={handleChange}
                                                 className={selectCls}
                                           >
-                                                <option value="" disabled className="bg-[#091120] text-slate-400">Select group</option>
+                                                <option value="" disabled className="bg-white text-[#8C867C]">Select group</option>
                                                 {bloodGroups.map((g) => (
-                                                      <option key={g} value={g} className="bg-[#091120] text-white">{g}</option>
+                                                      <option key={g} value={g} className="bg-white text-[#141619]">{g}</option>
                                                 ))}
                                           </select>
-                                          <ChevronDown size={18} className={`absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-300 ${focusedField === 'blood' ? 'text-red-400' : 'text-slate-500'}`} />
+                                          <ChevronDown size={18} className={`absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-200 ${focusedField === 'blood' ? 'text-[#6E1423]' : 'text-[#8C867C]'}`} />
                                     </div>
                               </div>
 
@@ -360,14 +367,14 @@ const RegisterPage = () => {
                                                 disabled={locationLoading}
                                                 className={selectCls}
                                           >
-                                                <option value="" disabled className="bg-[#091120] text-slate-400">
+                                                <option value="" disabled className="bg-white text-[#8C867C]">
                                                       {locationLoading ? 'Loading…' : 'Select district'}
                                                 </option>
                                                 {districtsInfo.map((d) => (
-                                                      <option key={d.id} value={d.name} className="bg-[#091120] text-white">{d.name}</option>
+                                                      <option key={d.id} value={d.name} className="bg-white text-[#141619]">{d.name}</option>
                                                 ))}
                                           </select>
-                                          <ChevronDown size={18} className={`absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-300 ${focusedField === 'district' ? 'text-red-400' : 'text-slate-500'}`} />
+                                          <ChevronDown size={18} className={`absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-200 ${focusedField === 'district' ? 'text-[#6E1423]' : 'text-[#8C867C]'}`} />
                                     </div>
                               </div>
                         </div>
@@ -387,20 +394,20 @@ const RegisterPage = () => {
                                                 disabled={!formData.district || locationLoading}
                                                 className={selectCls}
                                           >
-                                                <option value="" disabled className="bg-[#091120] text-slate-400">
+                                                <option value="" disabled className="bg-white text-[#8C867C]">
                                                       {!formData.district ? 'Select district first' : 'Select upazila'}
                                                 </option>
                                                 {filteredUpazilas.map((u) => (
-                                                      <option key={u.id} value={u.name} className="bg-[#091120] text-white">{u.name}</option>
+                                                      <option key={u.id} value={u.name} className="bg-white text-[#141619]">{u.name}</option>
                                                 ))}
                                           </select>
-                                          <ChevronDown size={18} className={`absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-300 ${focusedField === 'upazila' ? 'text-red-400' : 'text-slate-500'}`} />
+                                          <ChevronDown size={18} className={`absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-200 ${focusedField === 'upazila' ? 'text-[#6E1423]' : 'text-[#8C867C]'}`} />
                                     </div>
                               </div>
 
                               <div>
                                     <label className={labelCls}>
-                                          Phone <span className="text-slate-600 font-normal normal-case">(optional)</span>
+                                          Phone <span className="text-[#8C867C] font-normal normal-case">(optional)</span>
                                     </label>
                                     <div className="relative">
                                           <Phone size={18} className={iconCls('phone')} />
@@ -482,22 +489,22 @@ const RegisterPage = () => {
                                           id="terms"
                                           checked={agreeTerms}
                                           onChange={(e) => setAgreeTerms(e.target.checked)}
-                                          className="peer appearance-none w-4 h-4 border border-slate-600 rounded bg-white/[0.03] checked:bg-red-500 checked:border-red-500 transition-colors cursor-pointer"
+                                          className="peer appearance-none w-4 h-4 border border-[#141619]/25 rounded bg-white checked:bg-[#6E1423] checked:border-[#6E1423] transition-colors cursor-pointer"
                                     />
                                     <ShieldCheck size={12} className="absolute text-white opacity-0 peer-checked:opacity-100 pointer-events-none transition-opacity" />
                               </div>
-                              <label htmlFor="terms" className="text-sm text-slate-400 cursor-pointer">
-                                    I agree to BloodBridge's{' '}
-                                    <Link href="/terms" className="text-red-400 hover:text-red-300 font-medium transition-colors">Terms</Link>
+                              <label htmlFor="terms" className="text-sm text-[#5B5750] cursor-pointer">
+                                    I agree to BloodBridge&apos;s{' '}
+                                    <Link href="/terms" className="text-[#6E1423] hover:text-[#4F0D18] font-medium transition-colors underline underline-offset-2">Terms</Link>
                                     {' '}and{' '}
-                                    <Link href="/privacy" className="text-red-400 hover:text-red-300 font-medium transition-colors">Privacy Policy</Link>.
+                                    <Link href="/privacy" className="text-[#6E1423] hover:text-[#4F0D18] font-medium transition-colors underline underline-offset-2">Privacy Policy</Link>.
                               </label>
                         </div>
 
                         {/* Error banner */}
                         {error && (
-                              <div className="p-3 text-sm bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-center flex items-center justify-center gap-2">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse flex-shrink-0" />
+                              <div className="p-3 text-sm bg-[#F8EFF1] border border-[#6E1423]/20 rounded-xl text-[#6E1423] text-center flex items-center justify-center gap-2">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#6E1423] flex-shrink-0" />
                                     {error}
                               </div>
                         )}
@@ -506,7 +513,7 @@ const RegisterPage = () => {
                         <button
                               type="submit"
                               disabled={loading || avatarUploading}
-                              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white font-semibold py-3.5 rounded-xl shadow-[0_0_20px_rgba(220,38,38,0.2)] hover:shadow-[0_0_30px_rgba(220,38,38,0.4)] transform hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0 mt-2"
+                              className="w-full flex items-center justify-center gap-2 bg-[#6E1423] hover:bg-[#4F0D18] text-[#FAF7F2] font-medium py-3.5 rounded-full shadow-[0_4px_14px_rgba(110,20,35,0.2)] transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed mt-2"
                         >
                               {loading ? (
                                     <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -518,17 +525,17 @@ const RegisterPage = () => {
                               ) : (
                                     <>
                                           Create Account
-                                          <ArrowRight size={18} className="ml-1" />
+                                          <ArrowRight size={17} className="ml-1" />
                                     </>
                               )}
                         </button>
                   </form>
 
-                  <p className="text-center text-sm text-slate-400 mt-8">
+                  <p className="text-center text-sm text-[#5B5750] mt-8 border-t border-[#141619]/[0.08] pt-6">
                         Already have an account?{' '}
                         <Link
                               href="/login"
-                              className="text-white font-semibold hover:text-red-400 transition-colors underline decoration-white/20 underline-offset-4 hover:decoration-red-400/50"
+                              className="text-[#6E1423] font-semibold hover:text-[#4F0D18] transition-colors underline decoration-[#6E1423]/30 underline-offset-4"
                         >
                               Sign in here
                         </Link>

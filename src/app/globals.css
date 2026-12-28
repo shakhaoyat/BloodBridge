@@ -1,2 +1,80 @@
 @import "tailwindcss";
 @import "@heroui/styles";
+
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf7f2;
+    color: #141619;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f3ede2;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(20, 22, 25, 0.18);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6e1423;
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.animate-reveal {
+  animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-reveal-delay-1 {
+  animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-reveal-delay-2 {
+  animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+/* Architectural elevated panel */
+.editorial-panel {
+  background-color: #ffffff;
+  border: 1px solid rgba(20, 22, 25, 0.09);
+  box-shadow: 0 1px 2px rgba(20, 22, 25, 0.03), 0 12px 32px -12px rgba(20, 22, 25, 0.07);
+}
+
+.editorial-panel-hover {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.editorial-panel-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(110, 20, 35, 0.28);
+  box-shadow: 0 4px 12px rgba(20, 22, 25, 0.05), 0 20px 40px -14px rgba(110, 20, 35, 0.1);
+}

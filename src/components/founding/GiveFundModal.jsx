@@ -67,7 +67,7 @@ function PaymentForm({ amount, user, onSuccess, onCancel }) {
       <PaymentElement />
 
       {error && (
-        <div className="flex items-start gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-400">
+        <div className="flex items-start gap-2 rounded-xl border border-[#6E1423]/20 bg-[#F8EFF1] px-3.5 py-2.5 text-sm text-[#6E1423]">
           <AlertCircle size={15} className="mt-0.5 flex-shrink-0" />
           {error}
         </div>
@@ -78,14 +78,14 @@ function PaymentForm({ amount, user, onSuccess, onCancel }) {
           type="button"
           onClick={onCancel}
           disabled={submitting}
-          className="flex-1 rounded-xl border border-white/[0.1] bg-white/[0.03] py-3 text-sm font-semibold text-slate-300 hover:bg-white/[0.06] transition-colors disabled:opacity-50"
+          className="flex-1 rounded-full border border-[#141619]/15 bg-white py-3 text-sm font-medium text-[#141619] hover:bg-[#FAF7F2] transition-colors disabled:opacity-50"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={!stripe || submitting}
-          className="flex-[2] flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 py-3 text-sm font-semibold text-white shadow-[0_0_20px_rgba(220,38,38,0.2)] hover:from-red-500 hover:to-rose-400 transition-all disabled:opacity-60"
+          className="flex-[2] flex items-center justify-center gap-2 rounded-full bg-[#6E1423] py-3 text-sm font-medium text-[#FAF7F2] shadow-[0_4px_14px_rgba(110,20,35,0.2)] hover:bg-[#4F0D18] transition-all disabled:opacity-60"
         >
           {submitting ? (
             <Loader2 size={16} className="animate-spin" />
@@ -95,7 +95,7 @@ function PaymentForm({ amount, user, onSuccess, onCancel }) {
         </button>
       </div>
 
-      <p className="text-center text-[11px] text-slate-500">
+      <p className="text-center text-[11px] text-[#8C867C]">
         Payments are processed securely by Stripe. Card details never touch our servers.
       </p>
     </form>
@@ -143,17 +143,17 @@ export default function GiveFundModal({ user, onClose, onDonated }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
-      <div className="w-full max-w-md rounded-2xl border border-white/[0.1] bg-[#0c1424] p-6 shadow-2xl">
-        <div className="flex items-center justify-between mb-5">
-          <div className="flex items-center gap-2">
-            <Heart size={18} className="text-rose-500" />
-            <h2 className="text-lg font-bold text-white">Give a fund</h2>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#141619]/55 px-4 backdrop-blur-sm">
+      <div className="editorial-panel w-full max-w-md rounded-3xl p-7 shadow-2xl">
+        <div className="mb-6 flex items-center justify-between border-b border-[#141619]/[0.08] pb-4">
+          <div className="flex items-center gap-2.5">
+            <Heart size={17} className="text-[#6E1423]" />
+            <h2 className="font-display text-2xl font-medium text-[#141619]">Give a Fund</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+            className="rounded-full p-1.5 text-[#8C867C] hover:bg-[#FAF7F2] hover:text-[#141619] transition-colors"
             aria-label="Close"
           >
             <X size={18} />
@@ -162,17 +162,17 @@ export default function GiveFundModal({ user, onClose, onDonated }) {
 
         {done ? (
           <div className="py-8 text-center">
-            <CheckCircle2 size={40} className="mx-auto mb-3 text-emerald-400" />
-            <p className="text-base font-semibold text-white">Thank you for your donation</p>
-            <p className="mt-1 text-sm text-slate-400">Your contribution helps save lives.</p>
+            <CheckCircle2 size={40} className="mx-auto mb-3 text-emerald-700" />
+            <p className="font-display text-2xl font-medium text-[#141619]">Thank you for your donation</p>
+            <p className="mt-1.5 text-sm text-[#5B5750]">Your contribution helps save lives.</p>
           </div>
         ) : !clientSecret ? (
           <div className="space-y-5">
             <div>
-              <label className="mb-2 ml-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">
+              <label className="mb-2.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5B5750]">
                 Choose an amount
               </label>
-              <div className="grid grid-cols-4 gap-2 mb-3">
+              <div className="mb-3 grid grid-cols-4 gap-2">
                 {QUICK_AMOUNTS.map((a) => (
                   <button
                     key={a}
@@ -184,8 +184,8 @@ export default function GiveFundModal({ user, onClose, onDonated }) {
                     }}
                     className={`rounded-xl border py-2.5 text-sm font-semibold transition-all ${
                       !customAmount && amount === a
-                        ? 'border-rose-500/50 bg-rose-500/10 text-rose-400'
-                        : 'border-white/[0.08] bg-white/[0.03] text-slate-300 hover:bg-white/[0.06]'
+                        ? 'border-[#6E1423] bg-[#F8EFF1] text-[#6E1423]'
+                        : 'border-[#141619]/12 bg-[#FAF7F2]/60 text-[#141619] hover:border-[#141619]/25'
                     }`}
                   >
                     ${a}
@@ -193,7 +193,7 @@ export default function GiveFundModal({ user, onClose, onDonated }) {
                 ))}
               </div>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm">$</span>
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#8C867C]">$</span>
                 <input
                   type="number"
                   min="0.5"
@@ -204,13 +204,13 @@ export default function GiveFundModal({ user, onClose, onDonated }) {
                     setCustomAmount(e.target.value);
                     setError('');
                   }}
-                  className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] py-3 pl-7 pr-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-red-500/50 focus:ring-4 focus:ring-red-500/10 transition-all"
+                  className="w-full rounded-xl border border-[#141619]/12 bg-[#FAF7F2]/60 py-3 pl-7 pr-4 text-sm text-[#141619] placeholder-[#8C867C] transition-all focus:border-[#6E1423] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#6E1423]/10"
                 />
               </div>
             </div>
 
             {error && (
-              <div className="flex items-start gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-400">
+              <div className="flex items-start gap-2 rounded-xl border border-[#6E1423]/20 bg-[#F8EFF1] px-3.5 py-2.5 text-sm text-[#6E1423]">
                 <AlertCircle size={15} className="mt-0.5 flex-shrink-0" />
                 {error}
               </div>
@@ -220,13 +220,13 @@ export default function GiveFundModal({ user, onClose, onDonated }) {
               type="button"
               onClick={handleProceed}
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 py-3 text-sm font-semibold text-white shadow-[0_0_20px_rgba(220,38,38,0.2)] hover:from-red-500 hover:to-rose-400 transition-all disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#6E1423] py-3.5 text-sm font-medium text-[#FAF7F2] shadow-[0_4px_14px_rgba(110,20,35,0.2)] transition-all hover:bg-[#4F0D18] disabled:opacity-60"
             >
               {loading ? <Loader2 size={16} className="animate-spin" /> : 'Continue to payment'}
             </button>
           </div>
         ) : (
-          <Elements stripe={getStripe()} options={{ clientSecret, appearance: { theme: 'night' } }}>
+          <Elements stripe={getStripe()} options={{ clientSecret, appearance: { theme: 'stripe' } }}>
             <PaymentForm
               amount={effectiveAmount}
               user={user}

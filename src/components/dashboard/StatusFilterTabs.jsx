@@ -18,8 +18,8 @@ export default function StatusFilterTabs({ value, onChange }) {
           onClick={() => onChange(f.value)}
           className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-200 ${
             value === f.value
-              ? 'bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-[0_0_14px_rgba(220,38,38,0.3)]'
-              : 'border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.06]'
+              ? 'bg-[#6E1423] text-[#FAF7F2]'
+              : 'border border-[#141619]/12 bg-white text-[#5B5750] hover:border-[#6E1423]/30 hover:text-[#141619]'
           }`}
         >
           {f.label}

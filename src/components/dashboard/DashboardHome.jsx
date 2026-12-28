@@ -17,15 +17,18 @@ import DonationRequestsTable from './DonationRequestsTable';
  * (e.g. swap fetch() calls for your existing axios/react-query hooks).
  */
 export default function DashboardHome({ role = 'donor', userName = '', userEmail = '' }) {
+  const normalizedRole = (role || 'donor').toLowerCase();
+  const isDonor = normalizedRole === 'donor';
+
   const [recentRequests, setRecentRequests] = useState([]);
-  const [requestsLoading, setRequestsLoading] = useState(role === 'donor');
+  const [requestsLoading, setRequestsLoading] = useState(isDonor);
 
   const [stats, setStats] = useState({ totalDonors: 0, totalFunding: 0, totalRequests: 0 });
-  const [statsLoading, setStatsLoading] = useState(role !== 'donor');
+  const [statsLoading, setStatsLoading] = useState(!isDonor);
 
   // Donor: fetch up to 3 most recent own requests
   useEffect(() => {
-    if (role !== 'donor' || !userEmail) return;
+    if (!isDonor || !userEmail) return;
     let active = true;
     (async () => {
       try {
@@ -41,11 +44,11 @@ export default function DashboardHome({ role = 'donor', userName = '', userEmail
     return () => {
       active = false;
     };
-  }, [role, userEmail]);
+  }, [isDonor, userEmail]);
 
   // Admin / Volunteer: fetch dashboard stats
   useEffect(() => {
-    if (role === 'donor') return;
+    if (isDonor) return;
     let active = true;
     (async () => {
       try {
@@ -61,24 +64,27 @@ export default function DashboardHome({ role = 'donor', userName = '', userEmail
     return () => {
       active = false;
     };
-  }, [role]);
+  }, [isDonor]);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 animate-reveal">
       {/* Welcome */}
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-          Welcome back, <span className="text-red-400">{userName || 'there'}</span>
+      <div className="border-b border-[#141619]/10 pb-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B8965A]">
+          Overview
+        </p>
+        <h1 className="font-display mt-1.5 text-4xl font-medium tracking-tight text-[#141619]">
+          Welcome back, <span className="italic text-[#6E1423]">{userName || 'there'}</span>
         </h1>
-        <p className="mt-1.5 text-sm text-slate-400">
-          {role === 'donor'
-            ? 'Here’s a snapshot of your recent donation requests.'
-            : 'Here’s how BloodBridge is doing today.'}
+        <p className="mt-1.5 text-sm text-[#5B5750]">
+          {isDonor
+            ? 'Here is a summary of your recent blood donation requests.'
+            : 'Platform coordination overview and live metrics.'}
         </p>
       </div>
 
       {/* Admin / Volunteer: stat cards */}
-      {role !== 'donor' && (
+      {!isDonor && (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           <StatCard icon={Users} label="Total Donors" value={statsLoading ? '—' : stats.totalDonors} accent="red" />
           <StatCard
@@ -97,15 +103,15 @@ export default function DashboardHome({ role = 'donor', userName = '', userEmail
       )}
 
       {/* Donor: recent requests */}
-      {role === 'donor' && !requestsLoading && recentRequests.length > 0 && (
-        <div className="space-y-4">
+      {isDonor && !requestsLoading && recentRequests.length > 0 && (
+        <div className="space-y-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-white">Recent Donation Requests</h2>
+            <h2 className="font-display text-2xl font-medium text-[#141619]">Recent Donation Requests</h2>
             <Link
               href="/dashboard/create-donation-request"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 px-4 py-2 text-sm font-semibold text-white shadow-[0_0_16px_rgba(220,38,38,0.25)] hover:shadow-[0_0_24px_rgba(220,38,38,0.4)] transition-shadow"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#6E1423] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#FAF7F2] transition-colors hover:bg-[#4F0D18]"
             >
-              <PlusCircle size={15} />
+              <PlusCircle size={14} />
               New Request
             </Link>
           </div>
@@ -118,22 +124,22 @@ export default function DashboardHome({ role = 'donor', userName = '', userEmail
           <div className="flex justify-center pt-1">
             <Link
               href="/dashboard/my-donation-requests"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-red-400 hover:text-red-300 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#6E1423] hover:text-[#4F0D18] transition-colors"
             >
-              View my all requests
-              <ArrowRight size={15} />
+              View all requests
+              <ArrowRight size={14} />
             </Link>
           </div>
         </div>
       )}
 
-      {/* Donor with zero requests yet: gentle nudge instead of empty table */}
-      {role === 'donor' && !requestsLoading && recentRequests.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-white/[0.1] bg-white/[0.02] px-6 py-12 text-center">
-          <p className="text-slate-400 mb-4">You haven’t made any donation requests yet.</p>
+      {/* Donor with zero requests yet */}
+      {isDonor && !requestsLoading && recentRequests.length === 0 && (
+        <div className="editorial-panel rounded-2xl px-6 py-14 text-center">
+          <p className="text-sm text-[#5B5750] mb-5">You haven&apos;t made any donation requests yet.</p>
           <Link
             href="/dashboard/create-donation-request"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_0_16px_rgba(220,38,38,0.25)] hover:shadow-[0_0_24px_rgba(220,38,38,0.4)] transition-shadow"
+            className="inline-flex items-center gap-2 rounded-full bg-[#6E1423] px-6 py-3 text-sm font-medium text-[#FAF7F2] transition-colors hover:bg-[#4F0D18]"
           >
             <PlusCircle size={15} />
             Create your first request

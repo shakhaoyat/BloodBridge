@@ -34,9 +34,10 @@ export default function FundingPage() {
   const loadFundings = async () => {
     setLoading(true);
     try {
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || '';
       const [fundingsRes, totalsRes] = await Promise.all([
-        fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/fundings`),
-        fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/fundings/total`),
+        fetch(`${apiBase}/api/fundings`),
+        fetch(`${apiBase}/api/fundings/total`),
       ]);
       const fundingsData = await fundingsRes.json();
       const totalsData = await totalsRes.json();
@@ -65,70 +66,91 @@ export default function FundingPage() {
   };
 
   return (
-    <div className="space-y-6 container mx-auto px-4 sm:px-6 lg:px-8  bg-[#070D18]">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
+      <div className="flex flex-wrap items-end justify-between gap-6 border-b border-[#141619]/10 pb-8">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Funding</h1>
-          <p className="mt-1 text-sm text-slate-400">All contributions made to BloodBridge.</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B8965A]">
+            BloodBridge Foundation
+          </p>
+          <h1 className="font-display mt-2 text-4xl font-medium tracking-tight text-[#141619] sm:text-5xl">
+            Contributions Ledger
+          </h1>
+          <p className="mt-2 text-sm text-[#5B5750]">
+            Transparent record of all humanitarian contributions supporting BloodBridge.
+          </p>
         </div>
+
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(220,38,38,0.2)] hover:from-red-500 hover:to-rose-400 transition-all"
+          className="inline-flex items-center gap-2 rounded-full bg-[#6E1423] px-6 py-3 text-sm font-medium text-[#FAF7F2] shadow-[0_4px_14px_rgba(110,20,35,0.2)] transition-colors hover:bg-[#4F0D18]"
         >
-          <Heart size={16} />
-          Give fund
+          <Heart size={15} />
+          Contribute Now
         </button>
       </div>
 
-      {/* Summary cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
-          <div className="flex items-center gap-2 text-slate-400 mb-2">
-            <Wallet size={15} />
-            <span className="text-xs font-semibold uppercase tracking-wide">Total funds raised</span>
+      {/* Summary ledger */}
+      <div className="editorial-panel grid grid-cols-1 divide-y divide-[#141619]/[0.08] rounded-2xl sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+        <div className="flex items-center justify-between p-6">
+          <div>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C867C]">
+              Total Funds Raised
+            </span>
+            <p className="font-display mt-1.5 text-3xl font-medium text-[#141619]">
+              {formatAmount(totals.totalFunding)}
+            </p>
           </div>
-          <p className="text-2xl font-bold text-white">{formatAmount(totals.totalFunding)}</p>
+          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#141619]/[0.08] bg-[#FAF7F2] text-[#B8965A]">
+            <Wallet size={18} />
+          </div>
         </div>
-        <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
-          <div className="flex items-center gap-2 text-slate-400 mb-2">
-            <Users2 size={15} />
-            <span className="text-xs font-semibold uppercase tracking-wide">Total donations</span>
+
+        <div className="flex items-center justify-between p-6">
+          <div>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C867C]">
+              Total Contributions
+            </span>
+            <p className="font-display mt-1.5 text-3xl font-medium text-[#141619]">
+              {totals.totalDonations}
+            </p>
           </div>
-          <p className="text-2xl font-bold text-white">{totals.totalDonations}</p>
+          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#141619]/[0.08] bg-[#FAF7F2] text-[#6E1423]">
+            <Users2 size={18} />
+          </div>
         </div>
       </div>
 
       {loading ? (
-        <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] px-6 py-14 text-center text-slate-500">
-          Loading fundings…
+        <div className="editorial-panel rounded-2xl px-6 py-14 text-center text-sm text-[#8C867C]">
+          Loading contributions…
         </div>
       ) : pageItems.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-white/[0.1] bg-white/[0.02] px-6 py-14 text-center text-slate-400">
-          No donations yet. Be the first to give a fund.
+        <div className="editorial-panel rounded-2xl px-6 py-14 text-center text-sm text-[#5B5750]">
+          No donations yet. Be the first to contribute.
         </div>
       ) : (
         <>
-          <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02]">
+          <div className="editorial-panel overflow-hidden rounded-2xl">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-white/[0.08] bg-white/[0.02] text-xs uppercase tracking-wide text-slate-500">
-                    <th className="px-5 py-3.5 font-semibold">Donor</th>
-                    <th className="px-5 py-3.5 font-semibold">Amount</th>
-                    <th className="px-5 py-3.5 font-semibold">Date</th>
+                  <tr className="border-b border-[#141619]/[0.08] bg-[#FAF7F2]/70 text-[11px] uppercase tracking-[0.14em] text-[#8C867C]">
+                    <th className="px-6 py-4 font-semibold">Donor</th>
+                    <th className="px-6 py-4 font-semibold">Amount</th>
+                    <th className="px-6 py-4 font-semibold">Date</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.06]">
+                <tbody className="divide-y divide-[#141619]/[0.06]">
                   {pageItems.map((f) => (
-                    <tr key={f._id} className="hover:bg-white/[0.025] transition-colors">
-                      <td className="px-5 py-3.5 font-medium text-white whitespace-nowrap">
+                    <tr key={f._id} className="transition-colors hover:bg-[#FAF7F2]/60">
+                      <td className="whitespace-nowrap px-6 py-4 font-medium text-[#141619]">
                         {f.name || 'Anonymous'}
                       </td>
-                      <td className="px-5 py-3.5 text-emerald-400 font-semibold whitespace-nowrap">
+                      <td className="font-mono whitespace-nowrap px-6 py-4 font-semibold text-[#6E1423]">
                         {formatAmount(f.amount, f.currency)}
                       </td>
-                      <td className="px-5 py-3.5 text-slate-400 whitespace-nowrap">
+                      <td className="whitespace-nowrap px-6 py-4 text-[#5B5750]">
                         {formatDate(f.createdAt)}
                       </td>
                     </tr>

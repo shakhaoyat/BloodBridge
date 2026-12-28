@@ -6,11 +6,11 @@ import toast from 'react-hot-toast';
 
 const bloodGroups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
-const labelCls = 'block text-xs font-semibold text-slate-400 mb-2 ml-1 tracking-wide uppercase';
+const labelCls = 'block text-[11px] font-semibold text-[#5B5750] mb-2 tracking-[0.14em] uppercase';
 const inputCls =
-  'w-full px-4 py-3 bg-white/[0.03] border border-white/[0.08] rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-red-500/50 focus:bg-red-500/[0.02] focus:ring-4 focus:ring-red-500/10 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:bg-white/[0.015]';
+  'w-full px-4 py-3 bg-[#FAF7F2]/60 border border-[#141619]/12 rounded-xl text-sm text-[#141619] placeholder-[#8C867C] focus:outline-none focus:border-[#6E1423] focus:bg-white focus:ring-4 focus:ring-[#6E1423]/10 transition-all duration-200 disabled:opacity-65 disabled:cursor-not-allowed disabled:bg-[#F3EDE2]/60';
 const selectCls =
-  'w-full appearance-none pl-4 pr-10 py-3 bg-white/[0.03] border border-white/[0.08] rounded-xl text-white focus:outline-none focus:border-red-500/50 focus:bg-red-500/[0.02] focus:ring-4 focus:ring-red-500/10 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed';
+  'w-full appearance-none pl-4 pr-10 py-3 bg-[#FAF7F2]/60 border border-[#141619]/12 rounded-xl text-sm text-[#141619] focus:outline-none focus:border-[#6E1423] focus:bg-white focus:ring-4 focus:ring-[#6E1423]/10 transition-all duration-200 disabled:opacity-65 disabled:cursor-not-allowed disabled:bg-[#F3EDE2]/60';
 
 /**
  * user: { name, email, avatar, bloodGroup, district, upazila }
@@ -78,19 +78,22 @@ export default function ProfileForm({ user, onSave }) {
   };
 
   return (
-    <div className="max-w-2xl">
-      <div className="flex items-center justify-between mb-6">
+    <div className="max-w-2xl animate-reveal">
+      <div className="mb-6 flex items-end justify-between border-b border-[#141619]/10 pb-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">My Profile</h1>
-          <p className="mt-1 text-sm text-slate-400">View and update your account information.</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B8965A]">
+            Account
+          </p>
+          <h1 className="font-display mt-1 text-4xl font-medium tracking-tight text-[#141619]">My Profile</h1>
+          <p className="mt-1 text-sm text-[#5B5750]">View and update your account information.</p>
         </div>
         {!editing && (
           <button
             type="button"
             onClick={handleEditToggle}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-white/[0.04] px-4 py-2 text-sm font-semibold text-white hover:bg-white/[0.08] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#141619]/15 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#141619] hover:border-[#6E1423] hover:text-[#6E1423] transition-colors"
           >
-            <Pencil size={14} />
+            <Pencil size={13} />
             Edit
           </button>
         )}
@@ -98,21 +101,21 @@ export default function ProfileForm({ user, onSave }) {
 
       <form
         onSubmit={handleSave}
-        className="space-y-6 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8"
+        className="editorial-panel space-y-6 rounded-3xl p-6 sm:p-8"
       >
         {/* Avatar */}
-        <div className="flex items-center gap-4">
-          <div className="relative w-16 h-16 rounded-full overflow-hidden border border-white/[0.1] bg-white/[0.03] flex items-center justify-center">
+        <div className="flex items-center gap-4 border-b border-[#141619]/[0.07] pb-6">
+          <div className="relative w-16 h-16 rounded-full overflow-hidden border border-[#141619]/12 bg-[#FAF7F2] flex items-center justify-center">
             {form.avatar ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={form.avatar} alt={form.name} className="w-full h-full object-cover" />
             ) : (
-              <ImageIcon size={22} className="text-slate-500" />
+              <ImageIcon size={22} className="text-[#8C867C]" />
             )}
           </div>
           <div>
-            <p className="text-sm font-semibold text-white">{form.name || 'Your name'}</p>
-            <p className="text-xs text-slate-500">{user?.email}</p>
+            <p className="font-display text-2xl font-medium text-[#141619]">{form.name || 'Your name'}</p>
+            <p className="text-xs text-[#5B5750]">{user?.email}</p>
           </div>
         </div>
 
@@ -147,12 +150,12 @@ export default function ProfileForm({ user, onSave }) {
                 disabled={!editing}
                 className={selectCls}
               >
-                <option value="" disabled className="bg-[#091120]">Select group</option>
+                <option value="" disabled className="bg-white">Select group</option>
                 {bloodGroups.map((g) => (
-                  <option key={g} value={g} className="bg-[#091120]">{g}</option>
+                  <option key={g} value={g} className="bg-white">{g}</option>
                 ))}
               </select>
-              <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+              <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8C867C] pointer-events-none" />
             </div>
           </div>
           <div>
@@ -165,12 +168,12 @@ export default function ProfileForm({ user, onSave }) {
                 disabled={!editing}
                 className={selectCls}
               >
-                <option value="" disabled className="bg-[#091120]">Select district</option>
+                <option value="" disabled className="bg-white">Select district</option>
                 {districtsInfo.map((d) => (
-                  <option key={d.id} value={d.name} className="bg-[#091120]">{d.name}</option>
+                  <option key={d.id} value={d.name} className="bg-white">{d.name}</option>
                 ))}
               </select>
-              <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+              <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8C867C] pointer-events-none" />
             </div>
           </div>
         </div>
@@ -186,14 +189,14 @@ export default function ProfileForm({ user, onSave }) {
               disabled={!editing || !form.district}
               className={selectCls}
             >
-              <option value="" disabled className="bg-[#091120]">
+              <option value="" disabled className="bg-white">
                 {!form.district ? 'Select district first' : 'Select upazila'}
               </option>
               {filteredUpazilas.map((u) => (
-                <option key={u.id} value={u.name} className="bg-[#091120]">{u.name}</option>
+                <option key={u.id} value={u.name} className="bg-white">{u.name}</option>
               ))}
             </select>
-            <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+            <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8C867C] pointer-events-none" />
           </div>
         </div>
 
@@ -201,14 +204,14 @@ export default function ProfileForm({ user, onSave }) {
           <button
             type="submit"
             disabled={saving}
-            className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white font-semibold py-3.5 rounded-xl shadow-[0_0_20px_rgba(220,38,38,0.2)] hover:shadow-[0_0_30px_rgba(220,38,38,0.4)] transition-all duration-300 disabled:opacity-70"
+            className="w-full flex items-center justify-center gap-2 bg-[#6E1423] hover:bg-[#4F0D18] text-[#FAF7F2] font-medium py-3.5 rounded-full shadow-[0_4px_14px_rgba(110,20,35,0.2)] transition-all duration-200 disabled:opacity-70"
           >
             {saving ? (
               <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
             ) : (
               <>
                 <Save size={16} />
-                Save
+                Save Changes
               </>
             )}
           </button>

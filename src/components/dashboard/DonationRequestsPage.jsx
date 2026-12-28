@@ -19,12 +19,13 @@ const PAGE_SIZE = 10;
  *  - volunteer: can ONLY change status (no edit/delete)
  */
 export default function DonationRequestsPage({ role = 'donor', userEmail = '' }) {
+  const normalizedRole = (role || 'donor').toLowerCase();
   const [allRequests, setAllRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('all');
   const [page, setPage] = useState(1);
 
-  const isOwnRequestsOnly = role === 'donor';
+  const isOwnRequestsOnly = normalizedRole === 'donor';
   const title = isOwnRequestsOnly ? 'My Donation Requests' : 'All Blood Donation Requests';
 
   useEffect(() => {
@@ -60,9 +61,9 @@ export default function DonationRequestsPage({ role = 'donor', userEmail = '' })
   );
 
   const permissions =
-    role === 'admin'
+    normalizedRole === 'admin'
       ? { canEdit: true, canDelete: true, canSetDoneCanceled: true }
-      : role === 'volunteer'
+      : normalizedRole === 'volunteer'
       ? { canChangeStatusDropdown: true }
       : { canEdit: true, canDelete: true, canSetDoneCanceled: true }; // donor, own requests only
 
@@ -92,11 +93,14 @@ export default function DonationRequestsPage({ role = 'donor', userEmail = '' })
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div className="space-y-6 animate-reveal">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-[#141619]/10 pb-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">{title}</h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B8965A]">
+            Coordination
+          </p>
+          <h1 className="font-display mt-1 text-4xl font-medium tracking-tight text-[#141619]">{title}</h1>
+          <p className="mt-1 text-sm text-[#5B5750]">
             {isOwnRequestsOnly
               ? 'Track and manage every request you’ve created.'
               : 'Manage donation requests across the platform.'}
@@ -105,7 +109,7 @@ export default function DonationRequestsPage({ role = 'donor', userEmail = '' })
         {isOwnRequestsOnly && (
           <Link
             href="/dashboard/create-donation-request"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_0_16px_rgba(220,38,38,0.25)] hover:shadow-[0_0_24px_rgba(220,38,38,0.4)] transition-shadow"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#6E1423] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#FAF7F2] shadow-[0_4px_14px_rgba(110,20,35,0.2)] transition-colors hover:bg-[#4F0D18]"
           >
             <PlusCircle size={15} />
             New Request
@@ -116,7 +120,7 @@ export default function DonationRequestsPage({ role = 'donor', userEmail = '' })
       <StatusFilterTabs value={statusFilter} onChange={setStatusFilter} />
 
       {loading ? (
-        <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] px-6 py-14 text-center text-slate-500">
+        <div className="editorial-panel rounded-2xl px-6 py-14 text-center text-sm text-[#8C867C]">
           Loading requests…
         </div>
       ) : (

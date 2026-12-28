@@ -1,98 +1,133 @@
 "use client";
+
 import { authClient } from "@/lib/auth-client";
 import {
-      Button,
-      Description,
-      FieldError,
-      Fieldset,
-      Form,
-      Input,
-      Label,
-      Surface,
-      ListBox,
-      Select,
-      TextField,
+  Button,
+  Description,
+  FieldError,
+  Fieldset,
+  Form,
+  Input,
+  Label,
+  Surface,
+  TextField,
 } from "@heroui/react";
-import { redirect } from "next/navigation";
 import Link from "next/link";
-import React from "react";
+import { useRouter } from "next/navigation";
+import React, { useState } from "react";
+import toast from "react-hot-toast";
+import { ArrowLeft, Loader2 } from "lucide-react";
 
 export default function SignInPage() {
-      const onSubmit = async (e) => {
-            e.preventDefault();
-            const formData = new FormData(e.currentTarget);
-            const user = Object.fromEntries(formData.entries());
+  const router = useRouter();
+  const [submitting, setSubmitting] = useState(false);
 
-            await authClient.signIn.email({
-                  ...user,
-                  callbackURL: "/",
-            });
-      };
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    const formData = new FormData(e.currentTarget);
+    const credentials = Object.fromEntries(formData.entries());
 
-      return (
-            <div className="min-h-screen bg-[#070D18]">
-                  <div className="pointer-events-none fixed inset-0 overflow-hidden">
-                        <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-red-600/10 blur-3xl" />
-                        <div className="absolute bottom-0 left-1/4 h-72 w-72 rounded-full bg-rose-500/5 blur-3xl" />
-                  </div>
+    try {
+      const { error } = await authClient.signIn.email({
+        ...credentials,
+        callbackURL: "/",
+      });
 
-                  <div className="relative flex items-center justify-center min-h-screen px-4 py-12">
-                        <Surface className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8 shadow-[0_0_40px_rgba(220,38,38,0.06)]">
-                              <Form onSubmit={onSubmit}>
-                                    <Fieldset className="w-full">
-                                          <Fieldset.Legend className="text-3xl font-bold tracking-tight text-white">
-                                                Sign In
-                                          </Fieldset.Legend>
-                                          <Description className="text-slate-400 text-sm mb-6">
-                                                Welcome back — sign in to your BloodBridge account.
-                                          </Description>
+      if (error) {
+        toast.error(error.message || "Invalid email or password.");
+        setSubmitting(false);
+        return;
+      }
 
-                                          <Fieldset.Group className="space-y-5">
-                                                <TextField isRequired name="email" type="email">
-                                                      <Label className="block text-xs font-semibold text-slate-400 mb-2 ml-1 tracking-wide uppercase">
-                                                            Email
-                                                      </Label>
-                                                      <Input
-                                                            placeholder="you@example.com"
-                                                            variant="secondary"
-                                                            className="w-full px-4 py-3 bg-white/[0.03] border border-white/[0.08] rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-red-500/50 focus:bg-red-500/[0.02] focus:ring-4 focus:ring-red-500/10 transition-all duration-300"
-                                                      />
-                                                      <FieldError className="text-xs text-red-400 mt-1 ml-1" />
-                                                </TextField>
+      toast.success("Welcome back.");
+      router.push("/");
+    } catch {
+      toast.error("Unable to sign in. Please try again.");
+      setSubmitting(false);
+    }
+  };
 
-                                                <TextField isRequired name="password" type="password">
-                                                      <Label className="block text-xs font-semibold text-slate-400 mb-2 ml-1 tracking-wide uppercase">
-                                                            Password
-                                                      </Label>
-                                                      <Input
-                                                            placeholder="••••••••"
-                                                            variant="secondary"
-                                                            className="w-full px-4 py-3 bg-white/[0.03] border border-white/[0.08] rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-red-500/50 focus:bg-red-500/[0.02] focus:ring-4 focus:ring-red-500/10 transition-all duration-300"
-                                                      />
-                                                      <FieldError className="text-xs text-red-400 mt-1 ml-1" />
-                                                </TextField>
-                                          </Fieldset.Group>
+  return (
+    <div className="min-h-screen bg-[#FAF7F2] text-[#141619]">
+      <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-12">
+        <div className="mb-8">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#5B5750] transition-colors hover:text-[#6E1423]"
+          >
+            <ArrowLeft size={14} />
+            Back to Home
+          </Link>
+        </div>
 
-                                          <Button
-                                                type="submit"
-                                                className="w-full mt-6 flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white font-semibold py-3.5 rounded-xl shadow-[0_0_20px_rgba(220,38,38,0.2)] hover:shadow-[0_0_30px_rgba(220,38,38,0.4)] transform hover:-translate-y-0.5 transition-all duration-300"
-                                          >
-                                                Sign In
-                                          </Button>
-                                    </Fieldset>
-                              </Form>
+        <Surface className="editorial-panel animate-reveal rounded-3xl p-8 sm:p-10">
+          <Form onSubmit={onSubmit}>
+            <Fieldset className="w-full">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B8965A]">
+                Member Access
+              </p>
+              <Fieldset.Legend className="font-display mt-1.5 text-4xl font-medium tracking-tight text-[#141619]">
+                Sign In
+              </Fieldset.Legend>
+              <Description className="mb-7 mt-1.5 text-sm text-[#5B5750]">
+                Welcome back — enter your credentials to continue.
+              </Description>
 
-                              <p className="text-center text-sm text-slate-400 mt-8">
-                                    Don&apos;t have an account?{" "}
-                                    <Link
-                                          href="/register"
-                                          className="text-white font-semibold hover:text-red-400 transition-colors underline decoration-white/20 underline-offset-4 hover:decoration-red-400/50"
-                                    >
-                                          Create one here
-                                    </Link>
-                              </p>
-                        </Surface>
-                  </div>
-            </div>
-      );
+              <Fieldset.Group className="space-y-5">
+                <TextField isRequired name="email" type="email">
+                  <Label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5B5750]">
+                    Email Address
+                  </Label>
+                  <Input
+                    placeholder="you@example.com"
+                    variant="secondary"
+                    className="w-full rounded-xl border border-[#141619]/12 bg-[#FAF7F2]/60 px-4 py-3 text-sm text-[#141619] placeholder-[#8C867C] transition-all focus:border-[#6E1423] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#6E1423]/10"
+                  />
+                  <FieldError className="mt-1 text-xs text-[#6E1423]" />
+                </TextField>
+
+                <TextField isRequired name="password" type="password">
+                  <Label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5B5750]">
+                    Password
+                  </Label>
+                  <Input
+                    placeholder="••••••••"
+                    variant="secondary"
+                    className="w-full rounded-xl border border-[#141619]/12 bg-[#FAF7F2]/60 px-4 py-3 text-sm text-[#141619] placeholder-[#8C867C] transition-all focus:border-[#6E1423] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#6E1423]/10"
+                  />
+                  <FieldError className="mt-1 text-xs text-[#6E1423]" />
+                </TextField>
+              </Fieldset.Group>
+
+              <Button
+                type="submit"
+                isDisabled={submitting}
+                className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-[#6E1423] py-3.5 text-sm font-medium text-[#FAF7F2] shadow-[0_4px_14px_rgba(110,20,35,0.2)] transition-all duration-300 hover:bg-[#4F0D18] disabled:opacity-60"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 size={16} className="animate-spin" />
+                    Signing In…
+                  </>
+                ) : (
+                  "Sign In"
+                )}
+              </Button>
+            </Fieldset>
+          </Form>
+
+          <p className="mt-8 border-t border-[#141619]/[0.08] pt-6 text-center text-sm text-[#5B5750]">
+            New to BloodBridge?{" "}
+            <Link
+              href="/register"
+              className="font-semibold text-[#6E1423] underline decoration-[#6E1423]/30 underline-offset-4 transition-colors hover:text-[#4F0D18]"
+            >
+              Create an account
+            </Link>
+          </p>
+        </Surface>
+      </div>
+    </div>
+  );
 }

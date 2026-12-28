@@ -1,25 +1,37 @@
+import Navber from "@/components/Navber";
+import Footer from "@/components/Footer";
+
 export default function Page() {
   return (
-    <div className="min-h-screen bg-[#070D18] px-6 py-16">
-      <div className="mx-auto max-w-3xl">
-        <h1 className="text-3xl font-bold text-white mb-6">Privacy Policy</h1>
-        <div className="space-y-4 text-slate-400 leading-relaxed">
+    <div className="min-h-screen bg-[#FAF7F2] text-[#141619]">
+      <Navber />
+      <main className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B8965A]">
+          Governance
+        </p>
+        <h1 className="font-display mt-2 text-4xl font-medium tracking-tight text-[#141619] sm:text-5xl">
+          Privacy Policy
+        </h1>
+        <div className="mt-8 space-y-6 border-t border-[#141619]/10 pt-8 text-base leading-relaxed text-[#5B5750]">
           <p>
-            BloodBridge collects the information you provide during registration — name, email,
-            blood group, location, and avatar — to operate the donation request and donor search
-            features of the platform.
+            BloodBridge collects the information you provide during registration —
+            name, email, blood group, location, and avatar — to operate the
+            donation request and donor search features of the platform.
           </p>
           <p>
-            When you confirm a donation or create a donation request, your name and email may be
-            shared with the other party involved (donor ↔ requester) so they can coordinate
-            directly. This information is not shared with anyone else.
+            When you confirm a donation or create a donation request, your name and
+            email may be shared with the other party involved (donor ↔ requester)
+            so they can coordinate directly. This information is not shared with
+            anyone else.
           </p>
           <p>
-            Your password is stored securely and is never visible to BloodBridge staff. You can
-            update or remove your profile information at any time from your dashboard.
+            Your password is stored securely and is never visible to BloodBridge
+            staff. You can update or remove your profile information at any time
+            from your dashboard.
           </p>
         </div>
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 }
