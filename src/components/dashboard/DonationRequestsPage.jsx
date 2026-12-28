@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { PlusCircle } from 'lucide-react';
+import toast from 'react-hot-toast';
 import DonationRequestsTable from './DonationRequestsTable';
 import StatusFilterTabs from './StatusFilterTabs';
 import PaginationControls from './PaginationControls';
@@ -68,16 +69,22 @@ export default function DonationRequestsPage({ role = 'donor', userEmail = '' })
       : { canEdit: true, canDelete: true, canSetDoneCanceled: true }; // donor, own requests only
 
   const handleStatusChange = async (id, donationStatus) => {
-    // optimistic update
-    setAllRequests((prev) => prev.map((r) => (r._id === id ? { ...r, donationStatus } : r)));
+    const prev = allRequests;
+    setAllRequests((list) => list.map((r) => (r._id === id ? { ...r, donationStatus } : r)));
     try {
-      await fetch(`/api/donation-requests/${id}`, {
+      const res = await fetch(`/api/donation-requests/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ donationStatus }),
       });
+      if (!res.ok) {
+        throw new Error('Failed to update status');
+      }
+      toast.success('Status updated.');
     } catch (e) {
       console.error('Failed to update status:', e);
+      setAllRequests(prev);
+      toast.error('Failed to update status.');
     }
   };
 
@@ -85,10 +92,15 @@ export default function DonationRequestsPage({ role = 'donor', userEmail = '' })
     const prev = allRequests;
     setAllRequests((p) => p.filter((r) => r._id !== id));
     try {
-      await fetch(`/api/donation-requests/${id}`, { method: 'DELETE' });
+      const res = await fetch(`/api/donation-requests/${id}`, { method: 'DELETE' });
+      if (!res.ok) {
+        throw new Error('Failed to delete request');
+      }
+      toast.success('Donation request deleted.');
     } catch (e) {
       console.error('Failed to delete request:', e);
-      setAllRequests(prev); // revert on failure
+      setAllRequests(prev);
+      toast.error('Failed to delete donation request.');
     }
   };
 

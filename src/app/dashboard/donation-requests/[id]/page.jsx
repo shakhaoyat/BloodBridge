@@ -25,7 +25,7 @@ export default function Page() {
   }, [load]);
 
   const handleDonate = async () => {
-    await fetch(`/api/donation-requests/${id}`, {
+    const res = await fetch(`/api/donation-requests/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -34,6 +34,9 @@ export default function Page() {
         donorEmail: user.email,
       }),
     });
+    if (!res.ok) {
+      throw new Error('Failed to confirm donation');
+    }
     await load();
   };
 

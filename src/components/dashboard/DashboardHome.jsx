@@ -90,7 +90,13 @@ export default function DashboardHome({ role = 'donor', userName = '', userEmail
           <StatCard
             icon={Wallet}
             label="Total Funding"
-            value={statsLoading ? '—' : `৳${stats.totalFunding}`}
+            value={
+              statsLoading
+                ? '—'
+                : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(
+                    stats.totalFunding || 0
+                  )
+            }
             accent="amber"
           />
           <StatCard

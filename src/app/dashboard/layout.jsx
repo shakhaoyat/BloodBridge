@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/useAuth';
 import { authClient } from '@/lib/auth-client';
@@ -9,17 +10,18 @@ export default function Layout({ children }) {
       const router = useRouter();
       const { user, loading } = useAuth();
 
-      if (loading) {
+      useEffect(() => {
+            if (!loading && !user) {
+                  router.push('/login');
+            }
+      }, [loading, user, router]);
+
+      if (loading || !user) {
             return (
                   <div className="min-h-screen flex items-center justify-center bg-[#FAF7F2]">
                         <div className="w-8 h-8 border-2 border-[#141619]/15 border-t-[#6E1423] rounded-full animate-spin" />
                   </div>
             );
-      }
-
-      if (!user) {
-            router.push('/login');
-            return null;
       }
 
       const handleLogout = async () => {
@@ -30,7 +32,12 @@ export default function Layout({ children }) {
       // user is guaranteed non-null below this point (AuthProvider lives in the
       // root layout), so every page under /dashboard can safely read user.email etc.
       return (
-            <DashboardLayout role={user.role} userName={user.name} userAvatar={user.image} onLogout={handleLogout}>
+            <DashboardLayout
+                  role={user.role}
+                  userName={user.name}
+                  userAvatar={user.avatar || user.image || user.avatarUrl}
+                  onLogout={handleLogout}
+            >
                   {children}
             </DashboardLayout>
       );

@@ -180,9 +180,9 @@ export default function AllUsersTable() {
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-3">
                           <div className="h-8 w-8 shrink-0 rounded-full overflow-hidden bg-[#FAF7F2] border border-[#141619]/12">
-                            {u.avatar ? (
+                            {u.avatar || u.image || u.avatarUrl ? (
                               // eslint-disable-next-line @next/next/no-img-element
-                              <img src={u.avatar} alt={u.name} className="h-full w-full object-cover" />
+                              <img src={u.avatar || u.image || u.avatarUrl} alt={u.name} className="h-full w-full object-cover" />
                             ) : (
                               <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-[#6E1423]">
                                 {u.name?.[0]?.toUpperCase() || '?'}

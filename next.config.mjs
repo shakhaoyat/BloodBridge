@@ -1,6 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
   images: {
     remotePatterns: [
       {
@@ -12,20 +11,29 @@ const nextConfig = {
   },
 
   async rewrites() {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
     return [
-      // Only proxy the routes that actually live on the Express server.
-      // /api/auth/* stays untouched so better-auth's own Next.js route handler works.
+      // Only proxy routes that live on the Express server.
+      // /api/auth/* stays untouched so Better Auth's Next.js route handler works.
       {
-        source: '/api/donation-requests/:path*',
-        destination: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}/api/donation-requests/:path*`,
+        source: "/api/donation-requests/:path*",
+        destination: `${apiUrl}/api/donation-requests/:path*`,
       },
       {
-        source: '/api/users/:path*',
-        destination: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}/api/users/:path*`,
+        source: "/api/users/:path*",
+        destination: `${apiUrl}/api/users/:path*`,
       },
       {
-        source: '/api/dashboard/:path*',
-        destination: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}/api/dashboard/:path*`,
+        source: "/api/dashboard/:path*",
+        destination: `${apiUrl}/api/dashboard/:path*`,
+      },
+      {
+        source: "/api/donors/:path*",
+        destination: `${apiUrl}/api/donors/:path*`,
+      },
+      {
+        source: "/api/fundings/:path*",
+        destination: `${apiUrl}/api/fundings/:path*`,
       },
     ];
   },

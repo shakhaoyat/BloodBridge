@@ -37,7 +37,8 @@ function PaymentForm({ amount, user, onSuccess, onCancel }) {
 
     if (paymentIntent?.status === 'succeeded') {
       try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/fundings`, {
+        const apiBase = process.env.NEXT_PUBLIC_API_URL || '';
+        const res = await fetch(`${apiBase}/api/fundings`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -121,7 +122,8 @@ export default function GiveFundModal({ user, onClose, onDonated }) {
 
     setLoading(true);
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/fundings/create-payment-intent`, {
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || '';
+      const res = await fetch(`${apiBase}/api/fundings/create-payment-intent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount: effectiveAmount }),

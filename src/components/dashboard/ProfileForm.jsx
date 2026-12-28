@@ -21,7 +21,7 @@ export default function ProfileForm({ user, onSave }) {
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
     name: user?.name || '',
-    avatar: user?.avatar || '',
+    avatar: user?.avatar || user?.image || user?.avatarUrl || '',
     bloodGroup: user?.bloodGroup || '',
     district: user?.district || '',
     upazila: user?.upazila || '',
