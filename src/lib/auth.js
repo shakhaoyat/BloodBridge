@@ -18,6 +18,13 @@ export function getAuth() {
             );
       }
 
+      const secret = process.env.BETTER_AUTH_SECRET;
+      if (process.env.NODE_ENV === "production" && !secret) {
+            throw new Error(
+                  "BETTER_AUTH_SECRET environment variable is required in production."
+            );
+      }
+
       const client = new MongoClient(mongoUri);
       const db = client.db("BloodBridge");
 
@@ -32,6 +39,7 @@ export function getAuth() {
                   : undefined;
 
       cachedAuth = betterAuth({
+            ...(secret ? { secret } : {}),
             database: mongodbAdapter(db, {
                   client,
             }),

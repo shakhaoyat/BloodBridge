@@ -17,11 +17,13 @@ A Next.js web application for managing blood donation and fundraising initiative
 3. **Environment variables**: Create a `.env.local` file with:
    ```dotenv
    MONGODB_URI=mongodb://localhost:27017/BloodBridge
+   BETTER_AUTH_SECRET=your_random_32_char_secret
+   BETTER_AUTH_URL=http://localhost:3000
+   NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
+   NEXT_PUBLIC_API_URL=http://localhost:5000
    GOOGLE_CLIENT_ID=your_google_client_id
    GOOGLE_CLIENT_SECRET=your_google_client_secret
    NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
-   BETTER_AUTH_URL=http://localhost:3000
-   NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
    VERCEL_URL=localhost
    ```
 4. **Run development server**: `npm run dev` (or `yarn dev`, `pnpm dev`, `bun dev`). Open http://localhost:3000.
