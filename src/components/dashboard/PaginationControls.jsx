@@ -15,21 +15,21 @@ export default function PaginationControls({ page, totalPages, onPageChange }) {
         type="button"
         onClick={() => onPageChange(Math.max(1, page - 1))}
         disabled={page === 1}
-        className="rounded-full border border-[#141619]/12 bg-white p-2 text-[#5B5750] hover:border-[#6E1423] hover:text-[#6E1423] disabled:opacity-35 transition-colors"
+        className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 text-[var(--text-secondary)] hover:border-[#C5A46D] hover:text-[#650D1B] dark:hover:text-[#C5A46D] disabled:opacity-35 transition-colors"
       >
         <ChevronLeft size={16} />
       </button>
 
       {pages.map((p, i) => (
         <span key={p} className="flex items-center">
-          {i > 0 && pages[i - 1] !== p - 1 && <span className="px-1 text-[#8C867C]">…</span>}
+          {i > 0 && pages[i - 1] !== p - 1 && <span className="px-1 text-[var(--text-muted)]">…</span>}
           <button
             type="button"
             onClick={() => onPageChange(p)}
             className={`min-w-[36px] rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
               p === page
-                ? 'bg-[#6E1423] text-[#FAF7F2]'
-                : 'border border-[#141619]/12 bg-white text-[#5B5750] hover:border-[#6E1423] hover:text-[#141619]'
+                ? 'bg-[#650D1B] text-[#FAF8F3]'
+                : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#C5A46D] hover:text-[var(--text-primary)]'
             }`}
           >
             {p}
@@ -41,7 +41,7 @@ export default function PaginationControls({ page, totalPages, onPageChange }) {
         type="button"
         onClick={() => onPageChange(Math.min(totalPages, page + 1))}
         disabled={page === totalPages}
-        className="rounded-full border border-[#141619]/12 bg-white p-2 text-[#5B5750] hover:border-[#6E1423] hover:text-[#6E1423] disabled:opacity-35 transition-colors"
+        className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 text-[var(--text-secondary)] hover:border-[#C5A46D] hover:text-[#650D1B] dark:hover:text-[#C5A46D] disabled:opacity-35 transition-colors"
       >
         <ChevronRight size={16} />
       </button>

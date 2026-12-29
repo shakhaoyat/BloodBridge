@@ -7,13 +7,13 @@ import toast from 'react-hot-toast';
 
 const bloodGroups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
-const labelCls = 'block text-[11px] font-semibold text-[#5B5750] mb-2 tracking-[0.14em] uppercase';
+const labelCls = 'block text-[11px] font-semibold text-[var(--text-secondary)] mb-2 tracking-[0.14em] uppercase';
 const inputCls =
-  'w-full px-4 py-3 bg-[#FAF7F2]/60 border border-[#141619]/12 rounded-xl text-sm text-[#141619] placeholder-[#8C867C] focus:outline-none focus:border-[#6E1423] focus:bg-white focus:ring-4 focus:ring-[#6E1423]/10 transition-all duration-200';
+  'w-full px-4 py-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-xl text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#650D1B] dark:focus:border-[#C5A46D] focus:bg-[var(--bg-surface)] focus:ring-4 focus:ring-[#650D1B]/10 transition-all duration-200';
 const selectCls =
-  'w-full appearance-none pl-4 pr-10 py-3 bg-[#FAF7F2]/60 border border-[#141619]/12 rounded-xl text-sm text-[#141619] focus:outline-none focus:border-[#6E1423] focus:bg-white focus:ring-4 focus:ring-[#6E1423]/10 transition-all duration-200 cursor-pointer disabled:opacity-40';
+  'w-full appearance-none pl-4 pr-10 py-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-xl text-sm text-[var(--text-primary)] focus:outline-none focus:border-[#650D1B] dark:focus:border-[#C5A46D] focus:bg-[var(--bg-surface)] focus:ring-4 focus:ring-[#650D1B]/10 transition-all duration-200 cursor-pointer disabled:opacity-40';
 const readOnlyCls =
-  'w-full px-4 py-3 bg-[#F3EDE2]/60 border border-[#141619]/[0.08] rounded-xl text-sm text-[#5B5750] cursor-not-allowed';
+  'w-full px-4 py-3 bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] rounded-xl text-sm text-[var(--text-secondary)] cursor-not-allowed';
 
 /**
  * mode: 'create' | 'edit'
@@ -119,14 +119,14 @@ export default function DonationRequestForm({ mode = 'create', requester, initia
 
   return (
     <div className="max-w-3xl animate-reveal">
-      <div className="mb-8 border-b border-[#141619]/10 pb-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B8965A]">
+      <div className="mb-8 border-b border-[var(--border-subtle)] pb-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C5A46D]">
           Blood Appeal
         </p>
-        <h1 className="font-display mt-1 text-4xl font-medium tracking-tight text-[#141619]">
+        <h1 className="font-display mt-1 text-4xl font-medium tracking-tight text-[var(--text-primary)]">
           {mode === 'create' ? 'Create Donation Request' : 'Edit Donation Request'}
         </h1>
-        <p className="mt-1.5 text-sm text-[#5B5750]">
+        <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
           {mode === 'create'
             ? 'Provide hospital and patient details so verified donors can respond.'
             : 'Update the details of this donation request.'}
@@ -163,12 +163,12 @@ export default function DonationRequestForm({ mode = 'create', requester, initia
             <label className={labelCls}>Blood Group</label>
             <div className="relative">
               <select name="bloodGroup" value={form.bloodGroup} onChange={handleChange} className={selectCls}>
-                <option value="" disabled className="bg-white">Select group</option>
+                <option value="" disabled className="bg-[var(--bg-surface)]">Select group</option>
                 {bloodGroups.map((g) => (
-                  <option key={g} value={g} className="bg-white">{g}</option>
+                  <option key={g} value={g} className="bg-[var(--bg-surface)]">{g}</option>
                 ))}
               </select>
-              <Droplet size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#6E1423] pointer-events-none" />
+              <Droplet size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#A6192E] dark:text-[#C5A46D] pointer-events-none" />
             </div>
           </div>
         </div>
@@ -185,14 +185,14 @@ export default function DonationRequestForm({ mode = 'create', requester, initia
                 disabled={locationLoading}
                 className={selectCls}
               >
-                <option value="" disabled className="bg-white">
+                <option value="" disabled className="bg-[var(--bg-surface)]">
                   {locationLoading ? 'Loading…' : 'Select district'}
                 </option>
                 {districtsInfo.map((d) => (
-                  <option key={d.id} value={d.name} className="bg-white">{d.name}</option>
+                  <option key={d.id} value={d.name} className="bg-[var(--bg-surface)]">{d.name}</option>
                 ))}
               </select>
-              <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8C867C] pointer-events-none" />
+              <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" />
             </div>
           </div>
           <div>
@@ -205,14 +205,14 @@ export default function DonationRequestForm({ mode = 'create', requester, initia
                 disabled={!form.recipientDistrict}
                 className={selectCls}
               >
-                <option value="" disabled className="bg-white">
+                <option value="" disabled className="bg-[var(--bg-surface)]">
                   {!form.recipientDistrict ? 'Select district first' : 'Select upazila'}
                 </option>
                 {filteredUpazilas.map((u) => (
-                  <option key={u.id} value={u.name} className="bg-white">{u.name}</option>
+                  <option key={u.id} value={u.name} className="bg-[var(--bg-surface)]">{u.name}</option>
                 ))}
               </select>
-              <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8C867C] pointer-events-none" />
+              <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" />
             </div>
           </div>
         </div>
@@ -221,7 +221,7 @@ export default function DonationRequestForm({ mode = 'create', requester, initia
         <div>
           <label className={labelCls}>Hospital Name</label>
           <div className="relative">
-            <Building2 size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8C867C]" />
+            <Building2 size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
               type="text"
               name="hospitalName"
@@ -236,7 +236,7 @@ export default function DonationRequestForm({ mode = 'create', requester, initia
         <div>
           <label className={labelCls}>Full Address Line</label>
           <div className="relative">
-            <MapPin size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8C867C]" />
+            <MapPin size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
               type="text"
               name="fullAddress"
@@ -253,7 +253,7 @@ export default function DonationRequestForm({ mode = 'create', requester, initia
           <div>
             <label className={labelCls}>Donation Date</label>
             <div className="relative">
-              <Calendar size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8C867C]" />
+              <Calendar size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
               <input
                 type="date"
                 name="donationDate"
@@ -266,7 +266,7 @@ export default function DonationRequestForm({ mode = 'create', requester, initia
           <div>
             <label className={labelCls}>Donation Time</label>
             <div className="relative">
-              <Clock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8C867C]" />
+              <Clock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
               <input
                 type="time"
                 name="donationTime"
@@ -282,7 +282,7 @@ export default function DonationRequestForm({ mode = 'create', requester, initia
         <div>
           <label className={labelCls}>Request Message</label>
           <div className="relative">
-            <MessageSquare size={16} className="absolute left-4 top-3.5 text-[#8C867C]" />
+            <MessageSquare size={16} className="absolute left-4 top-3.5 text-[var(--text-muted)]" />
             <textarea
               name="requestMessage"
               value={form.requestMessage}
@@ -297,7 +297,7 @@ export default function DonationRequestForm({ mode = 'create', requester, initia
         <button
           type="submit"
           disabled={submitting}
-          className="w-full flex items-center justify-center gap-2 bg-[#6E1423] hover:bg-[#4F0D18] text-[#FAF7F2] font-medium py-3.5 rounded-full shadow-[0_4px_14px_rgba(110,20,35,0.2)] transition-all duration-200 disabled:opacity-70"
+          className="w-full flex items-center justify-center gap-2 bg-[#650D1B] hover:bg-[#A6192E] text-[#FAF8F3] font-medium py-3.5 rounded-full shadow-[0_4px_14px_rgba(101,13,27,0.22)] transition-all duration-200 disabled:opacity-70"
         >
           {submitting ? (
             <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

@@ -3,16 +3,16 @@ import Footer from "@/components/Footer";
 
 export default function Page() {
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#141619]">
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-300">
       <Navber />
       <main className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B8965A]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C5A46D]">
           Governance
         </p>
-        <h1 className="font-display mt-2 text-4xl font-medium tracking-tight text-[#141619] sm:text-5xl">
+        <h1 className="font-display mt-2 text-4xl font-medium tracking-tight text-[var(--text-primary)] sm:text-5xl">
           Terms of Service
         </h1>
-        <div className="mt-8 space-y-6 border-t border-[#141619]/10 pt-8 text-base leading-relaxed text-[#5B5750]">
+        <div className="mt-8 space-y-6 border-t border-[var(--border-subtle)] pt-8 text-base leading-relaxed text-[var(--text-secondary)]">
           <p>
             By creating an account on BloodBridge, you agree to use this platform
             responsibly to request, offer, or coordinate blood donations. Donation

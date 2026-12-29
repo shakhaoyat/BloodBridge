@@ -19,6 +19,7 @@ import {
 import Image from 'next/image';
 import { authClient } from '@/lib/auth-client';
 import toast from 'react-hot-toast';
+import { ThemeToggle } from '@/components/ThemeProvider';
 
 // JSON files live in /public/location/ — served as static assets, not importable via ES modules.
 // We fetch them at runtime in a useEffect below.
@@ -217,36 +218,37 @@ const RegisterPage = () => {
 
       // ── Shared class helpers ─────────────────────────────────────────────────
       const inputCls =
-            'w-full pl-11 pr-4 py-3 bg-[#FAF7F2]/60 border border-[#141619]/12 rounded-xl text-sm text-[#141619] placeholder-[#8C867C] focus:outline-none focus:border-[#6E1423] focus:bg-white focus:ring-4 focus:ring-[#6E1423]/10 transition-all duration-200';
+            'w-full pl-11 pr-4 py-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-xl text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#650D1B] dark:focus:border-[#C5A46D] focus:bg-[var(--bg-surface)] focus:ring-4 focus:ring-[#650D1B]/10 transition-all duration-200';
 
       const iconCls = (field) =>
-            `absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-200 ${focusedField === field ? 'text-[#6E1423]' : 'text-[#8C867C]'
+            `absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-200 ${focusedField === field ? 'text-[#650D1B] dark:text-[#C5A46D]' : 'text-[var(--text-muted)]'
             }`;
 
-      const labelCls = 'block text-[11px] font-semibold text-[#5B5750] mb-2 tracking-[0.14em] uppercase';
+      const labelCls = 'block text-[11px] font-semibold text-[var(--text-secondary)] mb-2 tracking-[0.14em] uppercase';
 
       const selectCls =
-            'w-full appearance-none pl-4 pr-10 py-3 bg-[#FAF7F2]/60 border border-[#141619]/12 rounded-xl text-sm text-[#141619] focus:outline-none focus:border-[#6E1423] focus:bg-white focus:ring-4 focus:ring-[#6E1423]/10 transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
+            'w-full appearance-none pl-4 pr-10 py-3 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-xl text-sm text-[var(--text-primary)] focus:outline-none focus:border-[#650D1B] dark:focus:border-[#C5A46D] focus:bg-[var(--bg-surface)] focus:ring-4 focus:ring-[#650D1B]/10 transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
 
       return (
-            <div className="min-h-screen bg-[#FAF7F2] text-[#141619]">
+            <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-300">
                   <div className="relative mx-auto max-w-xl px-4 sm:px-6 py-12 lg:py-16">
-                        <div className="mb-8">
+                        <div className="mb-8 flex items-center justify-between">
                               <Link
                                     href="/"
-                                    className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#5B5750] transition-colors hover:text-[#6E1423]"
+                                    className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-secondary)] transition-colors hover:text-[#650D1B] dark:hover:text-[#C5A46D]"
                               >
                                     ← Back to Home
                               </Link>
+                              <ThemeToggle />
                         </div>
 
                         <div className="editorial-panel animate-reveal rounded-3xl p-7 sm:p-10">
                               <div className="mb-8">
-                                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B8965A]">
+                                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C5A46D]">
                                           Donor Registration
                                     </p>
-                                    <h2 className="font-display mt-1.5 text-4xl font-medium text-[#141619] tracking-tight">Create Account</h2>
-                                    <p className="text-[#5B5750] text-sm mt-1.5">Join the verified voluntary donor network.</p>
+                                    <h2 className="font-display mt-1.5 text-4xl font-medium text-[var(--text-primary)] tracking-tight">Create Account</h2>
+                                    <p className="text-[var(--text-secondary)] text-sm mt-1.5">Join the verified voluntary donor network.</p>
                               </div>
 
                               <form onSubmit={handleSubmit} className="space-y-5">
@@ -254,14 +256,14 @@ const RegisterPage = () => {
                                     {/* Avatar */}
                                     <div>
                                           <label className={labelCls}>
-                                                Avatar <span className="text-[#8C867C] font-normal normal-case">(optional)</span>
+                                                Avatar <span className="text-[var(--text-muted)] font-normal normal-case">(optional)</span>
                                           </label>
                                           <div className="flex items-center gap-4">
-                                                <div className="relative w-16 h-16 rounded-full border border-dashed border-[#141619]/20 bg-[#FAF7F2] flex items-center justify-center overflow-hidden group cursor-pointer hover:border-[#6E1423] transition-colors">
+                                                <div className="relative w-16 h-16 rounded-full border border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] flex items-center justify-center overflow-hidden group cursor-pointer hover:border-[#650D1B] transition-colors">
                                           {avatarPreview ? (
                                                 <img src={avatarPreview} alt="Preview" className="w-full h-full object-cover" />
                                           ) : (
-                                                <ImageIcon size={22} className="text-[#8C867C] group-hover:text-[#6E1423] transition-colors" />
+                                                <ImageIcon size={22} className="text-[var(--text-muted)] group-hover:text-[#650D1B] transition-colors" />
                                           )}
                                           <input
                                                 type="file"
@@ -277,17 +279,17 @@ const RegisterPage = () => {
                                                 type="button"
                                                 onClick={() => fileInputRef.current?.click()}
                                                 disabled={avatarUploading}
-                                                className="text-xs font-semibold text-[#6E1423] hover:text-[#4F0D18] transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                                                className="text-xs font-semibold text-[#650D1B] dark:text-[#C5A46D] hover:text-[#A6192E] transition-colors flex items-center gap-1.5 disabled:opacity-50"
                                           >
                                                 <Upload size={14} />
                                                 {avatarUploading ? 'Uploading…' : 'Choose Image'}
                                           </button>
-                                          <p className="text-[11px] text-[#8C867C] mt-1">JPG, PNG · up to 5 MB</p>
+                                          <p className="text-[11px] text-[var(--text-muted)] mt-1">JPG, PNG · up to 5 MB</p>
                                           {avatarUploading && (
-                                                <p className="text-[11px] text-[#B8965A] mt-1 animate-pulse">Uploading avatar…</p>
+                                                <p className="text-[11px] text-[#C5A46D] mt-1 animate-pulse">Uploading avatar…</p>
                                           )}
                                           {!avatarUploading && formData.avatarUrl && (
-                                                <p className="text-[11px] text-emerald-700 mt-1">✓ Avatar uploaded</p>
+                                                <p className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1">✓ Avatar uploaded</p>
                                           )}
                                     </div>
                               </div>
@@ -345,12 +347,12 @@ const RegisterPage = () => {
                                                 onChange={handleChange}
                                                 className={selectCls}
                                           >
-                                                <option value="" disabled className="bg-white text-[#8C867C]">Select group</option>
+                                                <option value="" disabled className="bg-[var(--bg-surface)] text-[var(--text-muted)]">Select group</option>
                                                 {bloodGroups.map((g) => (
-                                                      <option key={g} value={g} className="bg-white text-[#141619]">{g}</option>
+                                                      <option key={g} value={g} className="bg-[var(--bg-surface)] text-[var(--text-primary)]">{g}</option>
                                                 ))}
                                           </select>
-                                          <ChevronDown size={18} className={`absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-200 ${focusedField === 'blood' ? 'text-[#6E1423]' : 'text-[#8C867C]'}`} />
+                                          <ChevronDown size={18} className={`absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-200 ${focusedField === 'blood' ? 'text-[#650D1B] dark:text-[#C5A46D]' : 'text-[var(--text-muted)]'}`} />
                                     </div>
                               </div>
 
@@ -367,14 +369,14 @@ const RegisterPage = () => {
                                                 disabled={locationLoading}
                                                 className={selectCls}
                                           >
-                                                <option value="" disabled className="bg-white text-[#8C867C]">
+                                                <option value="" disabled className="bg-[var(--bg-surface)] text-[var(--text-muted)]">
                                                       {locationLoading ? 'Loading…' : 'Select district'}
                                                 </option>
                                                 {districtsInfo.map((d) => (
-                                                      <option key={d.id} value={d.name} className="bg-white text-[#141619]">{d.name}</option>
+                                                      <option key={d.id} value={d.name} className="bg-[var(--bg-surface)] text-[var(--text-primary)]">{d.name}</option>
                                                 ))}
                                           </select>
-                                          <ChevronDown size={18} className={`absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-200 ${focusedField === 'district' ? 'text-[#6E1423]' : 'text-[#8C867C]'}`} />
+                                          <ChevronDown size={18} className={`absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-200 ${focusedField === 'district' ? 'text-[#650D1B] dark:text-[#C5A46D]' : 'text-[var(--text-muted)]'}`} />
                                     </div>
                               </div>
                         </div>
@@ -394,14 +396,14 @@ const RegisterPage = () => {
                                                 disabled={!formData.district || locationLoading}
                                                 className={selectCls}
                                           >
-                                                <option value="" disabled className="bg-white text-[#8C867C]">
+                                                <option value="" disabled className="bg-[var(--bg-surface)] text-[var(--text-muted)]">
                                                       {!formData.district ? 'Select district first' : 'Select upazila'}
                                                 </option>
                                                 {filteredUpazilas.map((u) => (
-                                                      <option key={u.id} value={u.name} className="bg-white text-[#141619]">{u.name}</option>
+                                                      <option key={u.id} value={u.name} className="bg-[var(--bg-surface)] text-[var(--text-primary)]">{u.name}</option>
                                                 ))}
                                           </select>
-                                          <ChevronDown size={18} className={`absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-200 ${focusedField === 'upazila' ? 'text-[#6E1423]' : 'text-[#8C867C]'}`} />
+                                          <ChevronDown size={18} className={`absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-200 ${focusedField === 'upazila' ? 'text-[#650D1B] dark:text-[#C5A46D]' : 'text-[var(--text-muted)]'}`} />
                                     </div>
                               </div>
 
@@ -489,22 +491,22 @@ const RegisterPage = () => {
                                           id="terms"
                                           checked={agreeTerms}
                                           onChange={(e) => setAgreeTerms(e.target.checked)}
-                                          className="peer appearance-none w-4 h-4 border border-[#141619]/25 rounded bg-white checked:bg-[#6E1423] checked:border-[#6E1423] transition-colors cursor-pointer"
+                                          className="peer appearance-none w-4 h-4 border border-[var(--border-strong)] rounded bg-[var(--bg-surface)] checked:bg-[#650D1B] checked:border-[#650D1B] transition-colors cursor-pointer"
                                     />
                                     <ShieldCheck size={12} className="absolute text-white opacity-0 peer-checked:opacity-100 pointer-events-none transition-opacity" />
                               </div>
-                              <label htmlFor="terms" className="text-sm text-[#5B5750] cursor-pointer">
+                              <label htmlFor="terms" className="text-sm text-[var(--text-secondary)] cursor-pointer">
                                     I agree to BloodBridge&apos;s{' '}
-                                    <Link href="/terms" className="text-[#6E1423] hover:text-[#4F0D18] font-medium transition-colors underline underline-offset-2">Terms</Link>
+                                    <Link href="/terms" className="text-[#650D1B] dark:text-[#C5A46D] hover:text-[#A6192E] font-medium transition-colors underline underline-offset-2">Terms</Link>
                                     {' '}and{' '}
-                                    <Link href="/privacy" className="text-[#6E1423] hover:text-[#4F0D18] font-medium transition-colors underline underline-offset-2">Privacy Policy</Link>.
+                                    <Link href="/privacy" className="text-[#650D1B] dark:text-[#C5A46D] hover:text-[#A6192E] font-medium transition-colors underline underline-offset-2">Privacy Policy</Link>.
                               </label>
                         </div>
 
                         {/* Error banner */}
                         {error && (
-                              <div className="p-3 text-sm bg-[#F8EFF1] border border-[#6E1423]/20 rounded-xl text-[#6E1423] text-center flex items-center justify-center gap-2">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#6E1423] flex-shrink-0" />
+                              <div className="p-3 text-sm bg-[var(--bg-accent-soft)] border border-[#A6192E]/25 rounded-xl text-[#A6192E] dark:text-rose-300 text-center flex items-center justify-center gap-2">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#A6192E] flex-shrink-0" />
                                     {error}
                               </div>
                         )}
@@ -513,7 +515,7 @@ const RegisterPage = () => {
                         <button
                               type="submit"
                               disabled={loading || avatarUploading}
-                              className="w-full flex items-center justify-center gap-2 bg-[#6E1423] hover:bg-[#4F0D18] text-[#FAF7F2] font-medium py-3.5 rounded-full shadow-[0_4px_14px_rgba(110,20,35,0.2)] transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed mt-2"
+                              className="w-full flex items-center justify-center gap-2 bg-[#650D1B] hover:bg-[#A6192E] text-[#FAF8F3] font-medium py-3.5 rounded-full shadow-[0_4px_14px_rgba(101,13,27,0.22)] transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed mt-2"
                         >
                               {loading ? (
                                     <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -531,11 +533,11 @@ const RegisterPage = () => {
                         </button>
                   </form>
 
-                  <p className="text-center text-sm text-[#5B5750] mt-8 border-t border-[#141619]/[0.08] pt-6">
+                  <p className="text-center text-sm text-[var(--text-secondary)] mt-8 border-t border-[var(--border-subtle)] pt-6">
                         Already have an account?{' '}
                         <Link
                               href="/login"
-                              className="text-[#6E1423] font-semibold hover:text-[#4F0D18] transition-colors underline decoration-[#6E1423]/30 underline-offset-4"
+                              className="text-[#650D1B] dark:text-[#C5A46D] font-semibold hover:text-[#A6192E] transition-colors underline decoration-[#650D1B]/30 underline-offset-4"
                         >
                               Sign in here
                         </Link>

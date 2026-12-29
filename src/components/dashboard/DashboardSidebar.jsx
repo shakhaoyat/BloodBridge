@@ -16,6 +16,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import Image from 'next/image';
+import { ThemeToggle } from '../ThemeProvider';
 
 const NAV_BY_ROLE = {
   donor: [
@@ -51,13 +52,13 @@ function NavLink({ item, active, onClick }) {
       onClick={onClick}
       className={`group relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
         active
-          ? 'bg-[#6E1423] text-[#FAF7F2] shadow-sm'
-          : 'text-white/65 hover:bg-white/[0.06] hover:text-[#FAF7F2]'
+          ? 'bg-[#650D1B] text-[#FAF8F3] shadow-sm'
+          : 'text-white/65 hover:bg-white/[0.06] hover:text-[#FAF8F3]'
       }`}
     >
       <Icon
         size={17}
-        className={active ? 'text-[#D6B884]' : 'text-white/45 group-hover:text-[#D6B884] transition-colors'}
+        className={active ? 'text-[#C5A46D]' : 'text-white/45 group-hover:text-[#C5A46D] transition-colors'}
       />
       <span>{item.label}</span>
     </Link>
@@ -71,9 +72,9 @@ export default function DashboardSidebar({ role = 'donor', userName = '', userAv
   const navItems = NAV_BY_ROLE[normalizedRole] || NAV_BY_ROLE.donor;
 
   const SidebarContent = (
-    <div className="flex h-full flex-col bg-[#141619] text-[#FAF7F2]">
-      {/* Brand */}
-      <div className="flex items-center gap-2.5 border-b border-white/10 px-6 py-6">
+    <div className="flex h-full flex-col border-r border-white/10 bg-[#242424] text-[#FAF8F3] dark:bg-[#141417]">
+      {/* Brand + Theme Toggle */}
+      <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
         <Link href="/" className="inline-flex items-center gap-2.5">
           <Image
             src="/logo.png"
@@ -83,9 +84,10 @@ export default function DashboardSidebar({ role = 'donor', userName = '', userAv
             className="h-9 w-auto"
           />
           <span className="font-display text-2xl font-semibold tracking-tight">
-            <span className="text-[#D6B884]">Blood</span>Bridge
+            <span className="text-[#C5A46D]">Blood</span>Bridge
           </span>
         </Link>
+        <ThemeToggle className="!border-white/15 !bg-white/5 !text-[#FAF8F3]" />
       </div>
 
       {/* Nav */}
@@ -103,7 +105,7 @@ export default function DashboardSidebar({ role = 'donor', userName = '', userAv
       <div className="px-4 pb-4">
         <Link
           href="/"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white/75 transition-colors hover:border-[#D6B884] hover:text-[#D6B884]"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white/75 transition-colors hover:border-[#C5A46D] hover:text-[#C5A46D]"
         >
           <ArrowLeft size={14} />
           Public Site
@@ -118,14 +120,14 @@ export default function DashboardSidebar({ role = 'donor', userName = '', userAv
               // eslint-disable-next-line @next/next/no-img-element
               <img src={userAvatar} alt={userName} className="h-full w-full object-cover" />
             ) : (
-              <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-[#D6B884]">
+              <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-[#C5A46D]">
                 {userName?.[0]?.toUpperCase() || '?'}
               </div>
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-[#FAF7F2]">{userName || 'Guest'}</p>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D6B884]">
+            <p className="truncate text-sm font-medium text-[#FAF8F3]">{userName || 'Guest'}</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C5A46D]">
               {ROLE_BADGE[normalizedRole] || ROLE_BADGE.donor}
             </p>
           </div>
@@ -133,7 +135,7 @@ export default function DashboardSidebar({ role = 'donor', userName = '', userAv
             type="button"
             onClick={onLogout}
             aria-label="Log out"
-            className="rounded-lg p-1.5 text-white/50 transition-colors hover:bg-white/10 hover:text-[#FAF7F2]"
+            className="rounded-lg p-1.5 text-white/55 transition-colors hover:bg-white/10 hover:text-[#FAF8F3]"
           >
             <LogOut size={16} />
           </button>
@@ -145,7 +147,7 @@ export default function DashboardSidebar({ role = 'donor', userName = '', userAv
   return (
     <>
       {/* Mobile top bar */}
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-white/10 bg-[#141619] px-4 py-3 text-[#FAF7F2] lg:hidden">
+      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-white/10 bg-[#242424] px-4 py-3 text-[#FAF8F3] dark:bg-[#141417] lg:hidden">
         <Link href="/" className="inline-flex items-center gap-2">
           <Image
             src="/logo.png"
@@ -155,17 +157,20 @@ export default function DashboardSidebar({ role = 'donor', userName = '', userAv
             className="h-8 w-auto"
           />
           <span className="font-display text-xl font-semibold tracking-tight">
-            <span className="text-[#D6B884]">Blood</span>Bridge
+            <span className="text-[#C5A46D]">Blood</span>Bridge
           </span>
         </Link>
-        <button
-          type="button"
-          onClick={() => setMobileOpen(true)}
-          aria-label="Open menu"
-          className="rounded-lg p-2 text-white/75 hover:bg-white/10 hover:text-white"
-        >
-          <Menu size={20} />
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle className="!border-white/15 !bg-white/5 !text-[#FAF8F3]" />
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open menu"
+            className="rounded-lg p-2 text-white/75 hover:bg-white/10 hover:text-white"
+          >
+            <Menu size={20} />
+          </button>
+        </div>
       </div>
 
       {/* Desktop sidebar */}
@@ -175,7 +180,7 @@ export default function DashboardSidebar({ role = 'donor', userName = '', userAv
       {mobileOpen && (
         <div className="fixed inset-0 z-40 lg:hidden">
           <div
-            className="absolute inset-0 bg-[#141619]/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
           <div className="absolute inset-y-0 left-0 w-72 shadow-2xl">

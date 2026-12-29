@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { X, Heart, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import { getStripe } from '@/lib/stripe-client';
+import { useTheme } from '@/components/ThemeProvider';
 
 const QUICK_AMOUNTS = [10, 25, 50, 100];
 
@@ -68,7 +69,7 @@ function PaymentForm({ amount, user, onSuccess, onCancel }) {
       <PaymentElement />
 
       {error && (
-        <div className="flex items-start gap-2 rounded-xl border border-[#6E1423]/20 bg-[#F8EFF1] px-3.5 py-2.5 text-sm text-[#6E1423]">
+        <div className="flex items-start gap-2 rounded-xl border border-[#A6192E]/25 bg-[var(--bg-accent-soft)] px-3.5 py-2.5 text-sm text-[#A6192E] dark:text-rose-300">
           <AlertCircle size={15} className="mt-0.5 flex-shrink-0" />
           {error}
         </div>
@@ -79,14 +80,14 @@ function PaymentForm({ amount, user, onSuccess, onCancel }) {
           type="button"
           onClick={onCancel}
           disabled={submitting}
-          className="flex-1 rounded-full border border-[#141619]/15 bg-white py-3 text-sm font-medium text-[#141619] hover:bg-[#FAF7F2] transition-colors disabled:opacity-50"
+          className="flex-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] py-3 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-canvas)] transition-colors disabled:opacity-50"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={!stripe || submitting}
-          className="flex-[2] flex items-center justify-center gap-2 rounded-full bg-[#6E1423] py-3 text-sm font-medium text-[#FAF7F2] shadow-[0_4px_14px_rgba(110,20,35,0.2)] hover:bg-[#4F0D18] transition-all disabled:opacity-60"
+          className="flex-[2] flex items-center justify-center gap-2 rounded-full bg-[#650D1B] py-3 text-sm font-medium text-[#FAF8F3] shadow-[0_4px_14px_rgba(101,13,27,0.22)] hover:bg-[#A6192E] transition-all disabled:opacity-60"
         >
           {submitting ? (
             <Loader2 size={16} className="animate-spin" />
@@ -96,7 +97,7 @@ function PaymentForm({ amount, user, onSuccess, onCancel }) {
         </button>
       </div>
 
-      <p className="text-center text-[11px] text-[#8C867C]">
+      <p className="text-center text-[11px] text-[var(--text-muted)]">
         Payments are processed securely by Stripe. Card details never touch our servers.
       </p>
     </form>
@@ -104,6 +105,7 @@ function PaymentForm({ amount, user, onSuccess, onCancel }) {
 }
 
 export default function GiveFundModal({ user, onClose, onDonated }) {
+  const { theme } = useTheme();
   const [amount, setAmount] = useState(25);
   const [customAmount, setCustomAmount] = useState('');
   const [clientSecret, setClientSecret] = useState(null);
@@ -145,17 +147,17 @@ export default function GiveFundModal({ user, onClose, onDonated }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#141619]/55 px-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm">
       <div className="editorial-panel w-full max-w-md rounded-3xl p-7 shadow-2xl">
-        <div className="mb-6 flex items-center justify-between border-b border-[#141619]/[0.08] pb-4">
+        <div className="mb-6 flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
           <div className="flex items-center gap-2.5">
-            <Heart size={17} className="text-[#6E1423]" />
-            <h2 className="font-display text-2xl font-medium text-[#141619]">Give a Fund</h2>
+            <Heart size={17} className="text-[#A6192E] dark:text-[#C5A46D]" />
+            <h2 className="font-display text-2xl font-medium text-[var(--text-primary)]">Give a Fund</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-1.5 text-[#8C867C] hover:bg-[#FAF7F2] hover:text-[#141619] transition-colors"
+            className="rounded-full p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-canvas)] hover:text-[var(--text-primary)] transition-colors"
             aria-label="Close"
           >
             <X size={18} />
@@ -164,14 +166,14 @@ export default function GiveFundModal({ user, onClose, onDonated }) {
 
         {done ? (
           <div className="py-8 text-center">
-            <CheckCircle2 size={40} className="mx-auto mb-3 text-emerald-700" />
-            <p className="font-display text-2xl font-medium text-[#141619]">Thank you for your donation</p>
-            <p className="mt-1.5 text-sm text-[#5B5750]">Your contribution helps save lives.</p>
+            <CheckCircle2 size={40} className="mx-auto mb-3 text-emerald-600 dark:text-emerald-400" />
+            <p className="font-display text-2xl font-medium text-[var(--text-primary)]">Thank you for your donation</p>
+            <p className="mt-1.5 text-sm text-[var(--text-secondary)]">Your contribution helps save lives.</p>
           </div>
         ) : !clientSecret ? (
           <div className="space-y-5">
             <div>
-              <label className="mb-2.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5B5750]">
+              <label className="mb-2.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)]">
                 Choose an amount
               </label>
               <div className="mb-3 grid grid-cols-4 gap-2">
@@ -186,8 +188,8 @@ export default function GiveFundModal({ user, onClose, onDonated }) {
                     }}
                     className={`rounded-xl border py-2.5 text-sm font-semibold transition-all ${
                       !customAmount && amount === a
-                        ? 'border-[#6E1423] bg-[#F8EFF1] text-[#6E1423]'
-                        : 'border-[#141619]/12 bg-[#FAF7F2]/60 text-[#141619] hover:border-[#141619]/25'
+                        ? 'border-[#650D1B] bg-[var(--bg-accent-soft)] text-[#650D1B] dark:border-[#C5A46D] dark:text-[#C5A46D]'
+                        : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:border-[var(--border-strong)]'
                     }`}
                   >
                     ${a}
@@ -195,7 +197,7 @@ export default function GiveFundModal({ user, onClose, onDonated }) {
                 ))}
               </div>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#8C867C]">$</span>
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[var(--text-muted)]">$</span>
                 <input
                   type="number"
                   min="0.5"
@@ -206,13 +208,13 @@ export default function GiveFundModal({ user, onClose, onDonated }) {
                     setCustomAmount(e.target.value);
                     setError('');
                   }}
-                  className="w-full rounded-xl border border-[#141619]/12 bg-[#FAF7F2]/60 py-3 pl-7 pr-4 text-sm text-[#141619] placeholder-[#8C867C] transition-all focus:border-[#6E1423] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#6E1423]/10"
+                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-3 pl-7 pr-4 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-all focus:border-[#650D1B] dark:focus:border-[#C5A46D] focus:bg-[var(--bg-surface)] focus:outline-none focus:ring-4 focus:ring-[#650D1B]/10"
                 />
               </div>
             </div>
 
             {error && (
-              <div className="flex items-start gap-2 rounded-xl border border-[#6E1423]/20 bg-[#F8EFF1] px-3.5 py-2.5 text-sm text-[#6E1423]">
+              <div className="flex items-start gap-2 rounded-xl border border-[#A6192E]/25 bg-[var(--bg-accent-soft)] px-3.5 py-2.5 text-sm text-[#A6192E] dark:text-rose-300">
                 <AlertCircle size={15} className="mt-0.5 flex-shrink-0" />
                 {error}
               </div>
@@ -222,13 +224,16 @@ export default function GiveFundModal({ user, onClose, onDonated }) {
               type="button"
               onClick={handleProceed}
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#6E1423] py-3.5 text-sm font-medium text-[#FAF7F2] shadow-[0_4px_14px_rgba(110,20,35,0.2)] transition-all hover:bg-[#4F0D18] disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#650D1B] py-3.5 text-sm font-medium text-[#FAF8F3] shadow-[0_4px_14px_rgba(101,13,27,0.22)] transition-all hover:bg-[#A6192E] disabled:opacity-60"
             >
               {loading ? <Loader2 size={16} className="animate-spin" /> : 'Continue to payment'}
             </button>
           </div>
         ) : (
-          <Elements stripe={getStripe()} options={{ clientSecret, appearance: { theme: 'stripe' } }}>
+          <Elements
+            stripe={getStripe()}
+            options={{ clientSecret, appearance: { theme: theme === 'dark' ? 'night' : 'stripe' } }}
+          >
             <PaymentForm
               amount={effectiveAmount}
               user={user}

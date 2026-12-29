@@ -106,13 +106,13 @@ export default function DonationRequestsPage({ role = 'donor', userEmail = '' })
 
   return (
     <div className="space-y-6 animate-reveal">
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-[#141619]/10 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B8965A]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C5A46D]">
             Coordination
           </p>
-          <h1 className="font-display mt-1 text-4xl font-medium tracking-tight text-[#141619]">{title}</h1>
-          <p className="mt-1 text-sm text-[#5B5750]">
+          <h1 className="font-display mt-1 text-4xl font-medium tracking-tight text-[var(--text-primary)]">{title}</h1>
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             {isOwnRequestsOnly
               ? 'Track and manage every request you’ve created.'
               : 'Manage donation requests across the platform.'}
@@ -121,7 +121,7 @@ export default function DonationRequestsPage({ role = 'donor', userEmail = '' })
         {isOwnRequestsOnly && (
           <Link
             href="/dashboard/create-donation-request"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#6E1423] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#FAF7F2] shadow-[0_4px_14px_rgba(110,20,35,0.2)] transition-colors hover:bg-[#4F0D18]"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#650D1B] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#FAF8F3] shadow-[0_4px_14px_rgba(101,13,27,0.22)] transition-colors hover:bg-[#A6192E]"
           >
             <PlusCircle size={15} />
             New Request
@@ -132,7 +132,7 @@ export default function DonationRequestsPage({ role = 'donor', userEmail = '' })
       <StatusFilterTabs value={statusFilter} onChange={setStatusFilter} />
 
       {loading ? (
-        <div className="editorial-panel rounded-2xl px-6 py-14 text-center text-sm text-[#8C867C]">
+        <div className="editorial-panel rounded-2xl px-6 py-14 text-center text-sm text-[var(--text-muted)]">
           Loading requests…
         </div>
       ) : (

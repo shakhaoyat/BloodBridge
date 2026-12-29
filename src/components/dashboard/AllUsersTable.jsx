@@ -26,12 +26,12 @@ function ActionMenu({ user, onAction }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         onBlur={() => setTimeout(() => setOpen(false), 120)}
-        className="rounded-lg border border-[#141619]/12 bg-white p-1.5 text-[#5B5750] hover:border-[#6E1423] hover:text-[#141619] transition-colors"
+        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 text-[var(--text-secondary)] hover:border-[#C5A46D] hover:text-[var(--text-primary)] transition-colors"
       >
         <MoreVertical size={15} />
       </button>
       {open && (
-        <div className="absolute right-0 z-20 mt-1.5 w-48 overflow-hidden rounded-xl border border-[#141619]/12 bg-white shadow-xl">
+        <div className="absolute right-0 z-20 mt-1.5 w-48 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-xl">
           {items.map((item) => {
             const Icon = item.icon;
             return (
@@ -44,7 +44,9 @@ function ActionMenu({ user, onAction }) {
                   setOpen(false);
                 }}
                 className={`flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-sm transition-colors ${
-                  item.danger ? 'text-[#6E1423] hover:bg-[#F8EFF1]' : 'text-[#141619] hover:bg-[#FAF7F2]'
+                  item.danger
+                    ? 'text-[#A6192E] dark:text-rose-300 hover:bg-[var(--bg-accent-soft)]'
+                    : 'text-[var(--text-primary)] hover:bg-[var(--bg-canvas)]'
                 }`}
               >
                 <Icon size={14} />
@@ -127,12 +129,12 @@ export default function AllUsersTable() {
 
   return (
     <div className="space-y-6 animate-reveal">
-      <div className="border-b border-[#141619]/10 pb-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B8965A]">
+      <div className="border-b border-[var(--border-subtle)] pb-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C5A46D]">
           Administration
         </p>
-        <h1 className="font-display mt-1 text-4xl font-medium tracking-tight text-[#141619]">All Users</h1>
-        <p className="mt-1 text-sm text-[#5B5750]">Manage donor, volunteer, and admin accounts.</p>
+        <h1 className="font-display mt-1 text-4xl font-medium tracking-tight text-[var(--text-primary)]">All Users</h1>
+        <p className="mt-1 text-sm text-[var(--text-secondary)]">Manage donor, volunteer, and admin accounts.</p>
       </div>
 
       <div className="flex gap-2">
@@ -143,8 +145,8 @@ export default function AllUsersTable() {
             onClick={() => setStatusFilter(s)}
             className={`rounded-full px-4 py-1.5 text-xs font-semibold capitalize transition-all ${
               statusFilter === s
-                ? 'bg-[#6E1423] text-[#FAF7F2]'
-                : 'border border-[#141619]/12 bg-white text-[#5B5750] hover:border-[#6E1423]/30 hover:text-[#141619]'
+                ? 'bg-[#650D1B] text-[#FAF8F3]'
+                : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#C5A46D] hover:text-[var(--text-primary)]'
             }`}
           >
             {s}
@@ -153,11 +155,11 @@ export default function AllUsersTable() {
       </div>
 
       {loading ? (
-        <div className="editorial-panel rounded-2xl px-6 py-14 text-center text-sm text-[#8C867C]">
+        <div className="editorial-panel rounded-2xl px-6 py-14 text-center text-sm text-[var(--text-muted)]">
           Loading users…
         </div>
       ) : pageItems.length === 0 ? (
-        <div className="editorial-panel rounded-2xl px-6 py-14 text-center text-sm text-[#5B5750]">
+        <div className="editorial-panel rounded-2xl px-6 py-14 text-center text-sm text-[var(--text-secondary)]">
           No users found.
         </div>
       ) : (
@@ -166,7 +168,7 @@ export default function AllUsersTable() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#141619]/[0.08] bg-[#FAF7F2]/80 text-[11px] uppercase tracking-[0.14em] text-[#8C867C]">
+                  <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
                     <th className="px-5 py-3.5 font-semibold">User</th>
                     <th className="px-5 py-3.5 font-semibold">Email</th>
                     <th className="px-5 py-3.5 font-semibold">Role</th>
@@ -174,27 +176,27 @@ export default function AllUsersTable() {
                     <th className="px-5 py-3.5 font-semibold text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#141619]/[0.06]">
+                <tbody className="divide-y divide-[var(--border-subtle)]">
                   {pageItems.map((u) => (
-                    <tr key={u._id} className="hover:bg-[#FAF7F2]/60 transition-colors">
+                    <tr key={u._id} className="hover:bg-[var(--bg-canvas)] transition-colors">
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-3">
-                          <div className="h-8 w-8 shrink-0 rounded-full overflow-hidden bg-[#FAF7F2] border border-[#141619]/12">
+                          <div className="h-8 w-8 shrink-0 rounded-full overflow-hidden bg-[var(--bg-canvas)] border border-[var(--border-subtle)]">
                             {u.avatar || u.image || u.avatarUrl ? (
                               // eslint-disable-next-line @next/next/no-img-element
                               <img src={u.avatar || u.image || u.avatarUrl} alt={u.name} className="h-full w-full object-cover" />
                             ) : (
-                              <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-[#6E1423]">
+                              <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-[#650D1B] dark:text-[#C5A46D]">
                                 {u.name?.[0]?.toUpperCase() || '?'}
                               </div>
                             )}
                           </div>
-                          <span className="font-medium text-[#141619] whitespace-nowrap">{u.name}</span>
+                          <span className="font-medium text-[var(--text-primary)] whitespace-nowrap">{u.name}</span>
                         </div>
                       </td>
-                      <td className="px-5 py-3.5 text-[#5B5750] whitespace-nowrap">{u.email}</td>
+                      <td className="px-5 py-3.5 text-[var(--text-secondary)] whitespace-nowrap">{u.email}</td>
                       <td className="px-5 py-3.5">
-                        <span className="rounded-full border border-[#141619]/10 bg-[#FAF7F2] px-2.5 py-0.5 text-xs font-medium capitalize text-[#141619]">
+                        <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-0.5 text-xs font-medium capitalize text-[var(--text-primary)]">
                           {u.role}
                         </span>
                       </td>
@@ -202,8 +204,8 @@ export default function AllUsersTable() {
                         <span
                           className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${
                             u.status === 'Active'
-                              ? 'bg-emerald-50 text-emerald-800 border-emerald-700/20'
-                              : 'bg-[#F8EFF1] text-[#6E1423] border-[#6E1423]/20'
+                              ? 'bg-emerald-50 text-emerald-800 border-emerald-700/20 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-500/25'
+                              : 'bg-[var(--bg-accent-soft)] text-[#A6192E] dark:text-rose-300 border-[#A6192E]/25'
                           }`}
                         >
                           <span className="h-1.5 w-1.5 rounded-full bg-current" />

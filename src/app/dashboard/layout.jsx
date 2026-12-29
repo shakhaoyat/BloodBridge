@@ -18,8 +18,8 @@ export default function Layout({ children }) {
 
       if (loading || !user) {
             return (
-                  <div className="min-h-screen flex items-center justify-center bg-[#FAF7F2]">
-                        <div className="w-8 h-8 border-2 border-[#141619]/15 border-t-[#6E1423] rounded-full animate-spin" />
+                  <div className="min-h-screen flex items-center justify-center bg-[var(--bg-canvas)]">
+                        <div className="w-8 h-8 border-2 border-[var(--border-subtle)] border-t-[#650D1B] dark:border-t-[#C5A46D] rounded-full animate-spin" />
                   </div>
             );
       }

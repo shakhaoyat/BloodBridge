@@ -1,10 +1,10 @@
 'use client';
 
 const STATUS_STYLES = {
-  pending: 'bg-[#FAF4E8] text-[#8C6A2E] border-[#B8965A]/30',
-  inprogress: 'bg-sky-50 text-sky-800 border-sky-700/20',
-  done: 'bg-emerald-50 text-emerald-800 border-emerald-700/20',
-  canceled: 'bg-[#F3EDE2] text-[#5B5750] border-[#141619]/15',
+  pending: 'bg-[var(--bg-gold-soft)] text-[#8C6A2E] dark:text-[#C5A46D] border-[#C5A46D]/35',
+  inprogress: 'bg-sky-50 text-sky-800 border-sky-700/20 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-500/25',
+  done: 'bg-emerald-50 text-emerald-800 border-emerald-700/20 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-500/25',
+  canceled: 'bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] border-[var(--border-subtle)]',
 };
 
 const STATUS_LABELS = {

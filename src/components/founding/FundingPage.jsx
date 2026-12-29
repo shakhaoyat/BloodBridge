@@ -5,8 +5,10 @@ import { Heart, Wallet, Users2 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import GiveFundModal from './GiveFundModal';
 import PaginationControls from '../users/PaginationControls';
+import { AnimatedProgressBar, CountUpNumber } from '../MotionPrimitives';
 
 const PAGE_SIZE = 10;
+const ANNUAL_GOAL_USD = 25000;
 
 function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString('en-US', {
@@ -20,7 +22,7 @@ function formatAmount(amount, currency = 'usd') {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: currency.toUpperCase(),
-  }).format(amount);
+  }).format(amount || 0);
 }
 
 export default function FundingPage() {
@@ -65,17 +67,19 @@ export default function FundingPage() {
     loadFundings();
   };
 
+  const progressPct = Math.min(100, Math.round(((totals.totalFunding || 0) / ANNUAL_GOAL_USD) * 100));
+
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-end justify-between gap-6 border-b border-[#141619]/10 pb-8">
+      <div className="flex flex-wrap items-end justify-between gap-6 border-b border-[var(--border-subtle)] pb-8">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B8965A]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C5A46D]">
             BloodBridge Foundation
           </p>
-          <h1 className="font-display mt-2 text-4xl font-medium tracking-tight text-[#141619] sm:text-5xl">
+          <h1 className="font-display mt-2 text-4xl font-medium tracking-tight text-[var(--text-primary)] sm:text-5xl">
             Contributions Ledger
           </h1>
-          <p className="mt-2 text-sm text-[#5B5750]">
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">
             Transparent record of all humanitarian contributions supporting BloodBridge.
           </p>
         </div>
@@ -83,50 +87,70 @@ export default function FundingPage() {
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-[#6E1423] px-6 py-3 text-sm font-medium text-[#FAF7F2] shadow-[0_4px_14px_rgba(110,20,35,0.2)] transition-colors hover:bg-[#4F0D18]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#650D1B] px-6 py-3 text-sm font-medium text-[#FAF8F3] shadow-[0_4px_14px_rgba(101,13,27,0.22)] transition-all hover:-translate-y-0.5 hover:bg-[#A6192E]"
         >
           <Heart size={15} />
           Contribute Now
         </button>
       </div>
 
-      {/* Summary ledger */}
-      <div className="editorial-panel grid grid-cols-1 divide-y divide-[#141619]/[0.08] rounded-2xl sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-        <div className="flex items-center justify-between p-6">
-          <div>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C867C]">
-              Total Funds Raised
-            </span>
-            <p className="font-display mt-1.5 text-3xl font-medium text-[#141619]">
-              {formatAmount(totals.totalFunding)}
-            </p>
+      {/* Summary ledger + animated campaign progress */}
+      <div className="editorial-panel rounded-2xl p-6 sm:p-8">
+        <div className="grid grid-cols-1 gap-6 divide-y divide-[var(--border-subtle)] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+          <div className="flex items-center justify-between sm:pr-6">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                Total Funds Raised
+              </span>
+              <p className="font-display mt-1.5 text-3xl font-medium text-[var(--text-primary)] sm:text-4xl">
+                <CountUpNumber
+                  value={totals.totalFunding || 0}
+                  format={(v) => formatAmount(v)}
+                />
+              </p>
+            </div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[#C5A46D]">
+              <Wallet size={18} />
+            </div>
           </div>
-          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#141619]/[0.08] bg-[#FAF7F2] text-[#B8965A]">
-            <Wallet size={18} />
+
+          <div className="flex items-center justify-between pt-4 sm:pl-6 sm:pt-0">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                Total Contributions
+              </span>
+              <p className="font-display mt-1.5 text-3xl font-medium text-[var(--text-primary)] sm:text-4xl">
+                <CountUpNumber
+                  value={totals.totalDonations || 0}
+                  format={(v) => String(Math.round(v))}
+                />
+              </p>
+            </div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[#A6192E] dark:text-[#C5A46D]">
+              <Users2 size={18} />
+            </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-between p-6">
-          <div>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C867C]">
-              Total Contributions
+        <div className="mt-6 border-t border-[var(--border-subtle)] pt-5">
+          <div className="mb-2 flex items-center justify-between text-xs">
+            <span className="font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+              Annual Humanitarian Goal ({formatAmount(ANNUAL_GOAL_USD)})
             </span>
-            <p className="font-display mt-1.5 text-3xl font-medium text-[#141619]">
-              {totals.totalDonations}
-            </p>
+            <span className="font-mono font-semibold text-[#650D1B] dark:text-[#C5A46D]">
+              {progressPct}%
+            </span>
           </div>
-          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#141619]/[0.08] bg-[#FAF7F2] text-[#6E1423]">
-            <Users2 size={18} />
-          </div>
+          <AnimatedProgressBar percentage={progressPct} />
         </div>
       </div>
 
       {loading ? (
-        <div className="editorial-panel rounded-2xl px-6 py-14 text-center text-sm text-[#8C867C]">
+        <div className="editorial-panel rounded-2xl px-6 py-14 text-center text-sm text-[var(--text-muted)]">
           Loading contributions…
         </div>
       ) : pageItems.length === 0 ? (
-        <div className="editorial-panel rounded-2xl px-6 py-14 text-center text-sm text-[#5B5750]">
+        <div className="editorial-panel rounded-2xl px-6 py-14 text-center text-sm text-[var(--text-secondary)]">
           No donations yet. Be the first to contribute.
         </div>
       ) : (
@@ -135,22 +159,22 @@ export default function FundingPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#141619]/[0.08] bg-[#FAF7F2]/70 text-[11px] uppercase tracking-[0.14em] text-[#8C867C]">
+                  <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
                     <th className="px-6 py-4 font-semibold">Donor</th>
                     <th className="px-6 py-4 font-semibold">Amount</th>
                     <th className="px-6 py-4 font-semibold">Date</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#141619]/[0.06]">
+                <tbody className="divide-y divide-[var(--border-subtle)]">
                   {pageItems.map((f) => (
-                    <tr key={f._id} className="transition-colors hover:bg-[#FAF7F2]/60">
-                      <td className="whitespace-nowrap px-6 py-4 font-medium text-[#141619]">
+                    <tr key={f._id} className="transition-colors hover:bg-[var(--bg-canvas)]">
+                      <td className="whitespace-nowrap px-6 py-4 font-medium text-[var(--text-primary)]">
                         {f.name || 'Anonymous'}
                       </td>
-                      <td className="font-mono whitespace-nowrap px-6 py-4 font-semibold text-[#6E1423]">
+                      <td className="font-mono whitespace-nowrap px-6 py-4 font-semibold text-[#650D1B] dark:text-[#C5A46D]">
                         {formatAmount(f.amount, f.currency)}
                       </td>
-                      <td className="whitespace-nowrap px-6 py-4 text-[#5B5750]">
+                      <td className="whitespace-nowrap px-6 py-4 text-[var(--text-secondary)]">
                         {formatDate(f.createdAt)}
                       </td>
                     </tr>

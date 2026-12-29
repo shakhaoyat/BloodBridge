@@ -4,7 +4,7 @@ import DashboardSidebar from './DashboardSidebar';
 
 export default function DashboardLayout({ role = 'donor', userName, userAvatar, onLogout, children }) {
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#141619]">
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-300">
       <DashboardSidebar role={role} userName={userName} userAvatar={userAvatar} onLogout={onLogout} />
 
       <main className="relative lg:pl-64">
